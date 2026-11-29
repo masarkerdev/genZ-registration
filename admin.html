@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অ্যাডমিন | জেন-জি উৎসব</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#f5c542;--g2:#b8860b;--c:#15120b;--t:#f3ead2}
+*{box-sizing:border-box}
+body{margin:0;background:#080604;color:var(--t);font-family:'Hind Siliguri',sans-serif}
+.w{max-width:1000px;margin:auto;padding:16px}
+h1{color:var(--g);margin:0 0 12px;font-size:26px}
+.box{background:var(--c);border:1px solid var(--g2);border-radius:12px;padding:14px;margin-bottom:12px}
+input{padding:10px;border-radius:8px;border:1px solid #5a4a1a;background:#0c0a06;color:var(--t);font:inherit;width:100%}
+input:focus,button:focus-visible{outline:2px solid var(--g)}
+button{background:linear-gradient(#f5c542,#b8860b);color:#000;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.alt{background:none;color:var(--g);border:1px solid var(--g2)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar input{flex:1;min-width:180px}
+.st{display:flex;gap:18px;font-weight:600;flex-wrap:wrap}.st b{color:var(--g);font-size:22px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:8px;border-bottom:1px solid #2e2510;text-align:left;white-space:nowrap}
+th{color:var(--g)}
+.ok{color:#7be08a;font-weight:600}
+.hide{display:none}.msg{margin-top:8px;min-height:1.2em;font-weight:600}
+#reader{max-width:360px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>জেন-জি উৎসব · অ্যাডমিন</h1>
+
+  <div id="login" class="box" style="max-width:380px">
+    <p>অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে ঢুকুন</p>
+    <input id="em" type="email" placeholder="ইমেইল" style="margin-bottom:8px">
+    <input id="pw" type="password" placeholder="পাসওয়ার্ড" style="margin-bottom:10px">
+    <button id="in">লগইন</button>
+    <div class="msg" id="lm" role="alert" style="color:#ff8a8a"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="box st">
+      <span>মোট: <b id="s1">০</b></span>
+      <span>উপস্থিত: <b id="s2">০</b></span>
+      <span style="margin-left:auto"><button class="alt" id="out">লগআউট</button></span>
+    </div>
+    <div class="box">
+      <strong>উপস্থিতি মার্ক</strong>
+      <div class="bar" style="margin-top:8px">
+        <input id="rn" placeholder="আইডি লিখুন (GZ-1001)">
+        <button id="mk">উপস্থিত মার্ক করুন</button>
+        <button class="alt" id="sc">QR স্ক্যান</button>
+      </div>
+      <div id="reader"></div>
+      <div class="msg" id="am"></div>
+    </div>
+    <div class="box">
+      <div class="bar">
+        <input id="q" placeholder="নাম, মোবাইল বা আইডি দিয়ে খুঁজুন">
+        <button id="csv">Excel/CSV এক্সপোর্ট</button>
+      </div>
+      <div class="tw" style="margin-top:10px">
+        <table>
+          <thead><tr><th>আইডি</th><th>নাম</th><th>মোবাইল</th><th>ধরন</th><th>প্রতিষ্ঠান</th><th>উপস্থিতি</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://etpmalbkuexfqazfzain.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_iZ7x9xZHXvll_aoV6Ag6BA_AgEGRzrn';
+const SB = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const bn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let rows = [], scanner = null;
+
+async function init() {
+  const { data } = await SB.auth.getSession();
+  data.session ? start() : ($('login').classList.remove('hide'), $('app').classList.add('hide'));
+}
+$('in').onclick = async () => {
+  const { error } = await SB.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  if (error) return $('lm').textContent = 'লগইন হয়নি: ইমেইল/পাসওয়ার্ড ঠিক নয়।';
+  start();
+};
+$('out').onclick = async () => { await SB.auth.signOut(); location.reload(); };
+
+async function start() {
+  $('login').classList.add('hide'); $('app').classList.remove('hide');
+  await load();
+}
+async function load() {
+  const { data, error } = await SB.from('registrations').select('*').order('created_at', { ascending: false });
+  if (error) return $('am').textContent = 'ডেটা আনা যায়নি: ' + error.message;
+  rows = data; draw();
+}
+function draw() {
+  const q = $('q').value.trim().toLowerCase();
+  const list = rows.filter(r => !q || [r.full_name, r.mobile, r.reg_no].some(v => (v || '').toLowerCase().includes(q)));
+  $('s1').textContent = bn(rows.length);
+  $('s2').textContent = bn(rows.filter(r => r.attended).length);
+  $('tb').innerHTML = list.map(r => `<tr><td>${esc(r.reg_no)}</td><td>${esc(r.full_name)}</td><td>${esc(r.mobile)}</td><td>${esc(r.role)}</td><td>${esc(r.institution)}</td><td>${r.attended ? '<span class="ok">উপস্থিত</span>' : `<button class="alt" data-r="${esc(r.reg_no)}">মার্ক করুন</button>`}</td></tr>`).join('')
+    || '<tr><td colspan="6">কোনো ফলাফল নেই।</td></tr>';
+}
+$('q').oninput = draw;
+$('tb').onclick = e => { const r = e.target.dataset.r; if (r) mark(r); };
+
+async function mark(no) {
+  no = no.trim().toUpperCase();
+  const { data, error } = await SB.from('registrations').update({ attended: true, attended_at: new Date().toISOString() }).eq('reg_no', no).select();
+  const m = $('am');
+  if (error) { m.style.color = '#ff8a8a'; m.textContent = 'সমস্যা: ' + error.message; }
+  else if (!data.length) { m.style.color = '#ff8a8a'; m.textContent = no + ' পাওয়া যায়নি।'; }
+  else { m.style.color = '#7be08a'; m.textContent = '✔ ' + data[0].full_name + ' (' + no + ') উপস্থিত মার্ক হয়েছে।'; await load(); }
+}
+$('mk').onclick = () => $('rn').value && mark($('rn').value);
+
+$('sc').onclick = async () => {
+  if (scanner) { await scanner.stop(); scanner.clear(); scanner = null; $('sc').textContent = 'QR স্ক্যান'; return; }
+  scanner = new Html5Qrcode('reader');
+  $('sc').textContent = 'স্ক্যান বন্ধ করুন';
+  let busy = false;
+  scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, async txt => {
+    if (busy) return; busy = true; await mark(txt); setTimeout(() => busy = false, 2000);
+  }).catch(() => { $('am').textContent = 'ক্যামেরা চালু করা যায়নি।'; scanner = null; $('sc').textContent = 'QR স্ক্যান'; });
+};
+
+$('csv').onclick = () => {
+  const h = ['আইডি', 'নাম', 'বাবার নাম', 'মোবাইল', 'WhatsApp', 'বয়স', 'লিঙ্গ', 'ঠিকানা', 'প্রতিষ্ঠান/পেশা', 'ধরন', 'আগ্রহ', 'টি-শার্ট', 'রেফারেন্স', 'মন্তব্য', 'উপস্থিত', 'সময়'];
+  const k = ['reg_no', 'full_name', 'father_name', 'mobile', 'whatsapp', 'age', 'gender', 'address', 'institution', 'role', 'interests', 'tshirt', 'referral', 'comment', 'attended', 'created_at'];
+  const cell = v => '"' + (Array.isArray(v) ? v.join(', ') : v === true ? 'হ্যাঁ' : v === false ? 'না' : v ?? '').toString().replace(/"/g, '""') + '"';
+  const csv = '\uFEFF' + [h.map(cell).join(','), ...rows.map(r => k.map(x => cell(r[x])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'genz-utsob-registrations.csv'; a.click();
+};
+init();
+</script>
+</body>
+</html>
