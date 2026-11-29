@@ -1,695 +1,309 @@
 <!doctype html>
 <html lang="bn">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>জেন-জি উৎসব | রেজিস্ট্রেশন</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --g: #f5c542;
-        --g2: #b8860b;
-        --c: #15120b;
-        --t: #f3ead2;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: radial-gradient(circle at 50% 0, #2b2208, #000 70%);
-        color: var(--t);
-        font-family: "Hind Siliguri", sans-serif;
-        min-height: 100vh;
-      }
-      .w {
-        max-width: 620px;
-        margin: auto;
-        padding: 16px;
-      }
-      .top {
-        text-align: center;
-        font-size: 15px;
-        opacity: 0.85;
-      }
-      h1 {
-        color: var(--g);
-        text-align: center;
-        font-size: 38px;
-        margin: 4px 0;
-        text-shadow: 0 0 18px #b8860b88;
-      }
-      .sub {
-        text-align: center;
-        margin: 0 0 16px;
-        font-weight: 600;
-      }
-      .box {
-        background: var(--c);
-        border: 1px solid var(--g2);
-        border-radius: 14px;
-        padding: 16px;
-      }
-      label {
-        display: block;
-        margin: 12px 0 4px;
-        font-weight: 600;
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        padding: 10px;
-        border-radius: 8px;
-        border: 1px solid #5a4a1a;
-        background: #0c0a06;
-        color: var(--t);
-        font: inherit;
-      }
-      input:focus,
-      select:focus,
-      textarea:focus,
-      button:focus-visible {
-        outline: 2px solid var(--g);
-        outline-offset: 1px;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .chips label {
-        display: inline-flex;
-        gap: 5px;
-        align-items: center;
-        margin: 6px 12px 0 0;
-        font-weight: 400;
-      }
-      .chips input {
-        width: auto;
-      }
-      .chk {
-        display: flex;
-        gap: 6px;
-        align-items: center;
-        font-weight: 400;
-        margin-top: 6px;
-      }
-      .chk input {
-        width: auto;
-      }
-      button {
-        background: linear-gradient(#f5c542, #b8860b);
-        color: #000;
-        border: 0;
-        border-radius: 8px;
-        padding: 12px;
-        font: inherit;
-        font-weight: 700;
-        width: 100%;
-        margin-top: 14px;
-        cursor: pointer;
-      }
-      button:disabled {
-        opacity: 0.6;
-      }
-      .alt {
-        background: none;
-        color: var(--g);
-        border: 1px solid var(--g2);
-      }
-      .err {
-        color: #ff8a8a;
-        margin-top: 10px;
-        min-height: 1em;
-      }
-      .hide {
-        display: none;
-      }
-      #cd {
-        text-align: center;
-        border: 1px solid var(--g2);
-        border-radius: 12px;
-        padding: 10px;
-        margin-bottom: 6px;
-        background: #0c0a06;
-      }
-      #cd .tm {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 6px;
-      }
-      #cd .tm div {
-        min-width: 62px;
-        background: #1d1708;
-        border: 1px solid var(--g2);
-        border-radius: 10px;
-        padding: 6px 4px;
-        font-size: 12px;
-      }
-      #cd .tm b {
-        display: block;
-        font-size: 26px;
-        color: var(--g);
-        line-height: 1.2;
-      }
-      #cdx {
-        color: #ff8a8a;
-        font-weight: 600;
-      }
-      .hero {
-        text-align: center;
-        padding: 10px 0 20px;
-      }
-      .hero h1 {
-        font-size: 48px;
-        margin: 2px 0;
-      }
-      .hero .sub {
-        margin: 0 0 10px;
-        font-size: 18px;
-      }
-      .hero #cd {
-        max-width: 420px;
-        margin: 10px auto 0;
-      }
-      .live {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid var(--g2);
-        border-radius: 999px;
-        padding: 5px 16px;
-        color: var(--g);
-        font-weight: 700;
-        margin: 4px 0;
-      }
-      .live.closed {
-        color: #ff8a8a;
-        border-color: #7a3a3a;
-      }
-      .dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #4ade80;
-        animation: pl 1.6s infinite;
-      }
-      .live.closed .dot {
-        background: #ff8a8a;
-        animation: none;
-      }
-      @keyframes pl {
-        50% {
-          opacity: 0.25;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .dot {
-          animation: none;
-        }
-      }
-      .quote {
-        margin: 8px 0 6px;
-        opacity: 0.9;
-      }
-      #cta {
-        max-width: 340px;
-        font-size: 20px;
-        padding: 14px;
-        margin: 16px auto 10px;
-        display: block;
-      }
-      .lk {
-        color: var(--g);
-        font-size: 14px;
-      }
-      hr {
-        border: 0;
-        border-top: 1px solid #3a2f10;
-        margin: 18px 0;
-      }
-      #cw {
-        overflow: hidden;
-        margin: 0 auto;
-      }
-      #card {
-        width: 560px;
-        height: 350px;
-        transform-origin: top left;
-        position: relative;
-        border-radius: 18px;
-        border: 3px solid var(--g);
-        background: radial-gradient(circle at 80% 10%, #3a2c08, #0a0804 60%);
-        padding: 18px 22px;
-        color: var(--t);
-      }
-      #card .h {
-        text-align: center;
-        color: var(--g);
-        font-size: 26px;
-        font-weight: 700;
-        line-height: 1.1;
-      }
-      #card .d {
-        text-align: center;
-        font-size: 13px;
-        opacity: 0.85;
-        border-bottom: 1px solid var(--g2);
-        padding-bottom: 8px;
-      }
-      #card .b {
-        display: flex;
-        gap: 16px;
-        margin-top: 14px;
-        align-items: center;
-      }
-      #cp {
-        width: 120px;
-        height: 120px;
-        border-radius: 12px;
-        border: 2px solid var(--g);
-        object-fit: cover;
-        background: #1d1708;
-        flex: none;
-      }
-      #card .i {
-        flex: 1;
-        line-height: 1.5;
-        font-size: 15px;
-        min-width: 0;
-      }
-      #cn {
-        font-size: 24px;
-        font-weight: 700;
-        color: var(--g);
-        line-height: 1.2;
-      }
-      #qr {
-        background: #fff;
-        padding: 5px;
-        border-radius: 6px;
-        flex: none;
-        width: 100px;
-        height: 100px;
-      }
-      #card .f {
-        position: absolute;
-        left: 22px;
-        right: 22px;
-        bottom: 14px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid var(--g2);
-        padding-top: 8px;
-      }
-      #cr {
-        font-size: 22px;
-        font-weight: 700;
-        color: var(--g);
-        letter-spacing: 1px;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="w">
-      <section class="hero" id="hero">
-        <div class="top">বিসমিল্লাহির রাহমানির রাহীম</div>
-        <h1>জেন-জি উৎসব</h1>
-        <p class="sub">পর্ব-০১</p>
-        <p class="sub">তারিখঃ ৩১-১২-২০২৬</p>
-        <div class="live" id="live">
-          <span class="dot"></span><span id="livet">রেজিস্ট্রেশন চলছে</span>
-        </div>
-        <p class="quote">সকলের স্বতঃস্ফূর্ত অংশগ্রহণ আমাদের একান্ত কাম্য।</p>
-        <div id="cd">
-          <div>রেজিস্ট্রেশনের শেষ তারিখ: ১৪ ডিসেম্বর ২০২৬</div>
-          <div class="tm" id="cdt" role="timer" aria-live="off">
-            <div><b id="cd_d">০০</b>দিন</div>
-            <div><b id="cd_h">০০</b>ঘণ্টা</div>
-            <div><b id="cd_m">০০</b>মিনিট</div>
-            <div><b id="cd_s">০০</b>সেকেন্ড</div>
-          </div>
-          <div id="cdx"></div>
-        </div>
-        <button id="cta" type="button">রেজিস্ট্রেশন করুন</button>
-        <a href="#key" id="lk" class="lk"
-          >আগে রেজিস্ট্রেশন করেছেন? কার্ড খুঁজুন</a
-        >
-      </section>
-
-      <div id="formView" class="box hide">
-        <form id="f" novalidate>
-          <label for="full_name">পূর্ণ নাম *</label>
-          <input id="full_name" required />
-          <label for="father_name">বাবার নাম *</label>
-          <input id="father_name" required />
-          <div class="row">
-            <div>
-              <label for="mobile">মোবাইল নম্বর *</label
-              ><input
-                id="mobile"
-                inputmode="numeric"
-                placeholder="01XXXXXXXXX"
-                required
-              />
-            </div>
-            <div>
-              <label for="whatsapp">WhatsApp নম্বর</label
-              ><input
-                id="whatsapp"
-                inputmode="numeric"
-                placeholder="01XXXXXXXXX"
-              />
-            </div>
-          </div>
-          <label class="chk"
-            ><input type="checkbox" id="same" /> মোবাইল ও WhatsApp একই</label
-          >
-          <div class="row">
-            <div>
-              <label for="age">বয়স *</label
-              ><input id="age" type="number" min="5" max="80" required />
-            </div>
-            <div>
-              <label for="gender">লিঙ্গ *</label>
-              <select id="gender" required>
-                <option value="">বাছাই করুন</option>
-                <option>ছেলে</option>
-                <option>মেয়ে</option>
-                <option>অন্যান্য</option>
-              </select>
-            </div>
-          </div>
-          <label for="address">ঠিকানা (গ্রাম/পাড়া, ইউনিয়ন/ওয়ার্ড) *</label>
-          <input id="address" required />
-          <label for="institution">শিক্ষাপ্রতিষ্ঠান / পেশা *</label>
-          <input id="institution" required />
-          <label for="photo">ছবি (আইডি কার্ডে বসবে)</label>
-          <input id="photo" type="file" accept="image/*" />
-          <div class="row">
-            <div>
-              <label for="role">অংশগ্রহণের ধরন *</label>
-              <select id="role">
-                <option>অংশগ্রহণকারী</option>
-                <option>দর্শক</option>
-                <option>স্বেচ্ছাসেবক</option>
-              </select>
-            </div>
-            <div>
-              <label for="tshirt">টি-শার্ট সাইজ</label>
-              <select id="tshirt">
-                <option value="">লাগবে না</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
-                <option>XXL</option>
-              </select>
-            </div>
-          </div>
-          <label>আগ্রহের বিষয়</label>
-          <div class="chips" id="interests">
-            <label><input type="checkbox" value="গান" /> গান</label>
-            <label><input type="checkbox" value="আবৃত্তি" /> আবৃত্তি</label>
-            <label><input type="checkbox" value="নাটক" /> নাটক</label>
-            <label><input type="checkbox" value="খেলাধুলা" /> খেলাধুলা</label>
-            <label><input type="checkbox" value="কুইজ" /> কুইজ</label>
-            <label><input type="checkbox" value="বিতর্ক" /> বিতর্ক</label>
-            <label><input type="checkbox" value="অন্যান্য" /> অন্যান্য</label>
-          </div>
-          <label for="referral">কার মাধ্যমে জানলেন?</label>
-          <input id="referral" />
-          <label for="comment">মন্তব্য / পরামর্শ</label>
-          <textarea id="comment" rows="3"></textarea>
-          <div class="err" id="err" role="alert"></div>
-          <button id="go" type="submit">রেজিস্ট্রেশন করুন</button>
-        </form>
-        <hr />
-        <label for="key">আগে রেজিস্ট্রেশন করেছেন? কার্ড আবার বের করুন</label>
-        <input id="key" placeholder="মোবাইল নম্বর বা আইডি (GZ-1001)" />
-        <button class="alt" id="find" type="button">কার্ড খুঁজুন</button>
-        <div class="err" id="err2" role="alert"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>জেন-জি উৎসব | রেজিস্ট্রেশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#f5c542;--g2:#b8860b;--c:#15120b;--t:#f3ead2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#2b2208,#000 70%);color:var(--t);font-family:'Hind Siliguri',sans-serif;min-height:100vh}
+.w{max-width:620px;margin:auto;padding:16px}
+.top{text-align:center;font-size:15px;opacity:.85}
+h1{color:var(--g);text-align:center;font-size:38px;margin:4px 0;text-shadow:0 0 18px #b8860b88}
+.sub{text-align:center;margin:0 0 16px;font-weight:600}
+.box{background:var(--c);border:1px solid var(--g2);border-radius:14px;padding:16px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #5a4a1a;background:#0c0a06;color:var(--t);font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips label{display:inline-flex;gap:5px;align-items:center;margin:6px 12px 0 0;font-weight:400}
+.chips input{width:auto}
+.chk{display:flex;gap:6px;align-items:center;font-weight:400;margin-top:6px}.chk input{width:auto}
+button{background:linear-gradient(#f5c542,#b8860b);color:#000;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:700;width:100%;margin-top:14px;cursor:pointer}
+button:disabled{opacity:.6}
+.alt{background:none;color:var(--g);border:1px solid var(--g2)}
+.err{color:#ff8a8a;margin-top:10px;min-height:1em}
+.hide{display:none}
+#cd{text-align:center;border:1px solid var(--g2);border-radius:12px;padding:10px;margin-bottom:6px;background:#0c0a06}
+#cd .tm{display:flex;justify-content:center;gap:10px;margin-top:6px}
+#cd .tm div{min-width:62px;background:#1d1708;border:1px solid var(--g2);border-radius:10px;padding:6px 4px;font-size:12px}
+#cd .tm b{display:block;font-size:26px;color:var(--g);line-height:1.2}
+#cdx{color:#ff8a8a;font-weight:600}
+.hero{text-align:center;padding:10px 0 20px}
+.hero h1{font-size:48px;margin:2px 0}
+.hero .sub{margin:0 0 10px;font-size:18px}
+.hero #cd{max-width:420px;margin:10px auto 0}
+.live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--g2);border-radius:999px;padding:5px 16px;color:var(--g);font-weight:700;margin:4px 0}
+.live.closed{color:#ff8a8a;border-color:#7a3a3a}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pl 1.6s infinite}
+.live.closed .dot{background:#ff8a8a;animation:none}
+@keyframes pl{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.quote{margin:8px 0 6px;opacity:.9}
+#cta{max-width:340px;font-size:20px;padding:14px;margin:16px auto 10px;display:block}
+.lk{color:var(--g);font-size:14px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#f5c542aa 1px,transparent 1.6px),radial-gradient(circle,#f5c54266 1px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,45px 60px;opacity:.45}
+.w{position:relative}
+.hero{position:relative;border:1px solid var(--g2);border-radius:18px;padding:22px 14px 24px;margin:6px 0 14px;background:linear-gradient(#1b1507,#0b0905)}
+.hero::before,.hero::after{content:"";position:absolute;width:48px;height:48px;border:3px solid var(--g);pointer-events:none}
+.hero::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.hero::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+.logo{width:64px;height:56px;display:block;margin:0 auto}
+.motto{display:inline-block;margin:6px 0 12px;padding:2px 14px;border:1px solid var(--g2);border-radius:999px;font-size:12px;color:var(--g)}
+.top{display:flex;align-items:center;justify-content:center;gap:10px;opacity:1;font-size:15px}
+.top i{flex:1;max-width:70px;height:1px;background:var(--g2)}
+.hero h1{font-size:54px;line-height:1.25;margin:4px 0 2px;color:transparent;text-shadow:none;background:linear-gradient(#ffe9a0,#f5c542 55%,#b8860b);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #b8860b99)}
+.rib{display:inline-block;margin:8px 0;padding:6px 40px;color:#1a1204;font-weight:700;font-size:22px;background:linear-gradient(#ffe38a,#d9a520);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.date{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;margin:4px 0 12px}
+.quote{display:inline-block;border:1px solid var(--g);border-radius:999px;padding:8px 18px;margin:12px 0 4px;font-size:15px;opacity:1}
+#cta{box-shadow:0 0 26px #f5c54255}
+#cta:hover{filter:brightness(1.08)}
+@media (max-width:420px){.hero h1{font-size:44px}.quote{border-radius:16px}}
+hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
+#cw{overflow:hidden;margin:0 auto}
+#card{width:560px;height:350px;transform-origin:top left;position:relative;border-radius:18px;border:3px solid var(--g);background:radial-gradient(circle at 80% 10%,#3a2c08,#0a0804 60%);padding:18px 22px;color:var(--t)}
+#card .h{text-align:center;color:var(--g);font-size:26px;font-weight:700;line-height:1.1}
+#card .d{text-align:center;font-size:13px;opacity:.85;border-bottom:1px solid var(--g2);padding-bottom:8px}
+#card .b{display:flex;gap:16px;margin-top:14px;align-items:center}
+#cp{width:120px;height:120px;border-radius:12px;border:2px solid var(--g);object-fit:cover;background:#1d1708;flex:none}
+#card .i{flex:1;line-height:1.5;font-size:15px;min-width:0}
+#cn{font-size:24px;font-weight:700;color:var(--g);line-height:1.2}
+#qr{background:#fff;padding:5px;border-radius:6px;flex:none;width:100px;height:100px}
+#card .f{position:absolute;left:22px;right:22px;bottom:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--g2);padding-top:8px}
+#cr{font-size:22px;font-weight:700;color:var(--g);letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="w">
+  <section class="hero" id="hero">
+    <svg class="logo" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4 6 15l26 11 26-11z" fill="#f5c542"/><path d="M16 22v9c0 4 7 7 16 7s16-3 16-7v-9l-16 7z" fill="#b8860b"/><path d="M8 44q12-6 24 0 12-6 24 0v8q-12-6-24 0-12-6-24 0z" fill="#f5c542"/></svg>
+    <div class="motto">শিক্ষা · শান্তি · সংস্কৃতি</div>
+    <div class="top"><i></i><span>বিসমিল্লাহির রাহমানির রাহীম</span><i></i></div>
+    <h1>জেন-জি উৎসব</h1>
+    <div class="rib">পর্ব-০১</div>
+    <div class="date"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>৩১-১২-২০২৬</span></div>
+    <div class="live" id="live"><span class="dot"></span><span id="livet">রেজিস্ট্রেশন চলছে</span></div>
+    <p class="quote">সকলের স্বতঃস্ফূর্ত অংশগ্রহণ আমাদের একান্ত কাম্য।</p>
+    <div id="cd">
+      <div>রেজিস্ট্রেশনের শেষ তারিখ: ১৪ ডিসেম্বর ২০২৬</div>
+      <div class="tm" id="cdt" role="timer" aria-live="off">
+        <div><b id="cd_d">০০</b>দিন</div>
+        <div><b id="cd_h">০০</b>ঘণ্টা</div>
+        <div><b id="cd_m">০০</b>মিনিট</div>
+        <div><b id="cd_s">০০</b>সেকেন্ড</div>
       </div>
+      <div id="cdx"></div>
+    </div>
+    <button id="cta" type="button">রেজিস্ট্রেশন করুন</button>
+    <a href="#key" id="lk" class="lk">আগে রেজিস্ট্রেশন করেছেন? কার্ড খুঁজুন</a>
+  </section>
 
-      <div id="cardView" class="hide">
-        <p class="sub">
-          রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার ডিজিটাল আইডি কার্ড:
-        </p>
-        <div id="cw">
-          <div id="card">
-            <div class="h">জেন-জি উৎসব</div>
-            <div class="d">পর্ব-০১ · ৩১-১২-২০২৬</div>
-            <div class="b">
-              <img id="cp" alt="ছবি" crossorigin="anonymous" />
-              <div class="i">
-                <div id="cn"></div>
-                <div id="cr2"></div>
-                <div id="cm"></div>
-                <div id="ci"></div>
-              </div>
-              <div id="qr"></div>
-            </div>
-            <div class="f">
-              <span id="cr"></span
-              ><span style="font-size: 12px; opacity: 0.8"
-                >শিক্ষা · শান্তি · সংস্কৃতি</span
-              >
-            </div>
+  <div id="formView" class="box hide">
+    <form id="f" novalidate>
+      <label for="full_name">পূর্ণ নাম *</label>
+      <input id="full_name" required>
+      <label for="father_name">বাবার নাম *</label>
+      <input id="father_name" required>
+      <div class="row">
+        <div><label for="mobile">মোবাইল নম্বর *</label><input id="mobile" inputmode="numeric" placeholder="01XXXXXXXXX" required></div>
+        <div><label for="whatsapp">WhatsApp নম্বর</label><input id="whatsapp" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="same"> মোবাইল ও WhatsApp একই</label>
+      <div class="row">
+        <div><label for="age">বয়স *</label><input id="age" type="number" min="5" max="80" required></div>
+        <div><label for="gender">লিঙ্গ *</label>
+          <select id="gender" required><option value="">বাছাই করুন</option><option>ছেলে</option><option>মেয়ে</option><option>অন্যান্য</option></select></div>
+      </div>
+      <label for="address">ঠিকানা (গ্রাম/পাড়া, ইউনিয়ন/ওয়ার্ড) *</label>
+      <input id="address" required>
+      <label for="institution">শিক্ষাপ্রতিষ্ঠান / পেশা *</label>
+      <input id="institution" required>
+      <label for="photo">ছবি (আইডি কার্ডে বসবে)</label>
+      <input id="photo" type="file" accept="image/*">
+      <div class="row">
+        <div><label for="role">অংশগ্রহণের ধরন *</label>
+          <select id="role"><option>অংশগ্রহণকারী</option><option>দর্শক</option><option>স্বেচ্ছাসেবক</option></select></div>
+        <div><label for="tshirt">টি-শার্ট সাইজ</label>
+          <select id="tshirt"><option value="">লাগবে না</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+      </div>
+      <label>আগ্রহের বিষয়</label>
+      <div class="chips" id="interests">
+        <label><input type="checkbox" value="গান"> গান</label>
+        <label><input type="checkbox" value="আবৃত্তি"> আবৃত্তি</label>
+        <label><input type="checkbox" value="নাটক"> নাটক</label>
+        <label><input type="checkbox" value="খেলাধুলা"> খেলাধুলা</label>
+        <label><input type="checkbox" value="কুইজ"> কুইজ</label>
+        <label><input type="checkbox" value="বিতর্ক"> বিতর্ক</label>
+        <label><input type="checkbox" value="অন্যান্য"> অন্যান্য</label>
+      </div>
+      <label for="referral">কার মাধ্যমে জানলেন?</label>
+      <input id="referral">
+      <label for="comment">মন্তব্য / পরামর্শ</label>
+      <textarea id="comment" rows="3"></textarea>
+      <div class="err" id="err" role="alert"></div>
+      <button id="go" type="submit">রেজিস্ট্রেশন করুন</button>
+    </form>
+    <hr>
+    <label for="key">আগে রেজিস্ট্রেশন করেছেন? কার্ড আবার বের করুন</label>
+    <input id="key" placeholder="মোবাইল নম্বর বা আইডি (GZ-1001)">
+    <button class="alt" id="find" type="button">কার্ড খুঁজুন</button>
+    <div class="err" id="err2" role="alert"></div>
+  </div>
+
+  <div id="cardView" class="hide">
+    <p class="sub">রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার ডিজিটাল আইডি কার্ড:</p>
+    <div id="cw">
+      <div id="card">
+        <div class="h">জেন-জি উৎসব</div>
+        <div class="d">পর্ব-০১ · ৩১-১২-২০২৬</div>
+        <div class="b">
+          <img id="cp" alt="ছবি" crossorigin="anonymous">
+          <div class="i">
+            <div id="cn"></div>
+            <div id="cr2"></div>
+            <div id="cm"></div>
+            <div id="ci"></div>
           </div>
+          <div id="qr"></div>
         </div>
-        <button id="dl">কার্ড PNG ডাউনলোড করুন</button>
-        <button class="alt" id="back">নতুন রেজিস্ট্রেশন</button>
+        <div class="f"><span id="cr"></span><span style="font-size:12px;opacity:.8">শিক্ষা · শান্তি · সংস্কৃতি</span></div>
       </div>
     </div>
+    <button id="dl">কার্ড PNG ডাউনলোড করুন</button>
+    <button class="alt" id="back">নতুন রেজিস্ট্রেশন</button>
+  </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script>
-      const SUPABASE_URL = "https://etpmalbkuexfqazfzain.supabase.co";
-      const SUPABASE_ANON_KEY =
-        "sb_publishable_iZ7x9xZHXvll_aoV6Ag6BA_AgEGRzrn";
-      const SB = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      const $ = (id) => document.getElementById(id);
-      const en = (s) =>
-        (s || "")
-          .replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d))
-          .replace(/\s+/g, "");
-      const bn = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
-      let photoBlob = null,
-        last = null;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://etpmalbkuexfqazfzain.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_iZ7x9xZHXvll_aoV6Ag6BA_AgEGRzrn';
+const SB = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const en = s => (s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\s+/g, '');
+const bn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+let photoBlob = null, last = null;
 
-      $("same").onchange = () => {
-        $("whatsapp").value = $("same").checked ? $("mobile").value : "";
-        $("whatsapp").disabled = $("same").checked;
-      };
+$('same').onchange = () => { $('whatsapp').value = $('same').checked ? $('mobile').value : ''; $('whatsapp').disabled = $('same').checked; };
 
-      $("photo").onchange = (e) => {
-        const f = e.target.files[0];
-        photoBlob = null;
-        if (!f) return;
-        const img = new Image();
-        img.onload = () => {
-          const m = Math.min(img.width, img.height),
-            c = document.createElement("canvas");
-          c.width = c.height = 400;
-          c.getContext("2d").drawImage(
-            img,
-            (img.width - m) / 2,
-            (img.height - m) / 2,
-            m,
-            m,
-            0,
-            0,
-            400,
-            400,
-          );
-          c.toBlob((b) => (photoBlob = b), "image/jpeg", 0.85);
-        };
-        img.src = URL.createObjectURL(f);
-      };
+$('photo').onchange = e => {
+  const f = e.target.files[0]; photoBlob = null; if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const m = Math.min(img.width, img.height), c = document.createElement('canvas');
+    c.width = c.height = 400;
+    c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 400, 400);
+    c.toBlob(b => photoBlob = b, 'image/jpeg', .85);
+  };
+  img.src = URL.createObjectURL(f);
+};
 
-      $("f").onsubmit = async (e) => {
-        e.preventDefault();
-        $("err").textContent = "";
-        const mobile = en($("mobile").value);
-        const wa = $("same").checked ? mobile : en($("whatsapp").value);
-        const req = [
-          "full_name",
-          "father_name",
-          "age",
-          "gender",
-          "address",
-          "institution",
-        ];
-        if (req.some((k) => !$(k).value.trim()))
-          return ($("err").textContent = "* চিহ্নিত সব ঘর পূরণ করুন।");
-        if (!/^01\d{9}$/.test(mobile))
-          return ($("err").textContent =
-            "মোবাইল নম্বর ১১ ডিজিটের হতে হবে (01XXXXXXXXX)।");
-        if (wa && !/^01\d{9}$/.test(wa))
-          return ($("err").textContent = "WhatsApp নম্বর সঠিক নয়।");
-        $("go").disabled = true;
-        $("go").textContent = "অপেক্ষা করুন...";
-        try {
-          let photo_url = null;
-          if (photoBlob) {
-            const path = Date.now() + "-" + mobile + ".jpg";
-            const up = await SB.storage
-              .from("photos")
-              .upload(path, photoBlob, { contentType: "image/jpeg" });
-            if (up.error) throw up.error;
-            photo_url = SB.storage.from("photos").getPublicUrl(path)
-              .data.publicUrl;
-          }
-          const p = {
-            full_name: $("full_name").value.trim(),
-            father_name: $("father_name").value.trim(),
-            mobile,
-            whatsapp: wa,
-            age: $("age").value,
-            gender: $("gender").value,
-            address: $("address").value.trim(),
-            institution: $("institution").value.trim(),
-            photo_url,
-            role: $("role").value,
-            tshirt: $("tshirt").value,
-            interests: [
-              ...document.querySelectorAll("#interests input:checked"),
-            ].map((i) => i.value),
-            referral: $("referral").value.trim(),
-            comment: $("comment").value.trim(),
-          };
-          const { data, error } = await SB.rpc("register", { p });
-          if (error) throw error;
-          showCard(data);
-        } catch (x) {
-          $("err").textContent =
-            x.code === "23505"
-              ? 'এই মোবাইল নম্বর দিয়ে আগেই রেজিস্ট্রেশন হয়েছে। নিচে "কার্ড খুঁজুন" ব্যবহার করুন।'
-              : "রেজিস্ট্রেশন হয়নি: " + (x.message || "আবার চেষ্টা করুন");
-        }
-        $("go").disabled = false;
-        $("go").textContent = "রেজিস্ট্রেশন করুন";
-      };
+$('f').onsubmit = async e => {
+  e.preventDefault(); $('err').textContent = '';
+  const mobile = en($('mobile').value);
+  const wa = $('same').checked ? mobile : en($('whatsapp').value);
+  const req = ['full_name', 'father_name', 'age', 'gender', 'address', 'institution'];
+  if (req.some(k => !$(k).value.trim())) return $('err').textContent = '* চিহ্নিত সব ঘর পূরণ করুন।';
+  if (!/^01\d{9}$/.test(mobile)) return $('err').textContent = 'মোবাইল নম্বর ১১ ডিজিটের হতে হবে (01XXXXXXXXX)।';
+  if (wa && !/^01\d{9}$/.test(wa)) return $('err').textContent = 'WhatsApp নম্বর সঠিক নয়।';
+  $('go').disabled = true; $('go').textContent = 'অপেক্ষা করুন...';
+  try {
+    let photo_url = null;
+    if (photoBlob) {
+      const path = Date.now() + '-' + mobile + '.jpg';
+      const up = await SB.storage.from('photos').upload(path, photoBlob, { contentType: 'image/jpeg' });
+      if (up.error) throw up.error;
+      photo_url = SB.storage.from('photos').getPublicUrl(path).data.publicUrl;
+    }
+    const p = {
+      full_name: $('full_name').value.trim(), father_name: $('father_name').value.trim(), mobile, whatsapp: wa, age: $('age').value,
+      gender: $('gender').value, address: $('address').value.trim(), institution: $('institution').value.trim(),
+      photo_url, role: $('role').value, tshirt: $('tshirt').value,
+      interests: [...document.querySelectorAll('#interests input:checked')].map(i => i.value),
+      referral: $('referral').value.trim(), comment: $('comment').value.trim()
+    };
+    const { data, error } = await SB.rpc('register', { p });
+    if (error) throw error;
+    showCard(data);
+  } catch (x) {
+    $('err').textContent = x.code === '23505'
+      ? 'এই মোবাইল নম্বর দিয়ে আগেই রেজিস্ট্রেশন হয়েছে। নিচে "কার্ড খুঁজুন" ব্যবহার করুন।'
+      : 'রেজিস্ট্রেশন হয়নি: ' + (x.message || 'আবার চেষ্টা করুন');
+  }
+  $('go').disabled = false; $('go').textContent = 'রেজিস্ট্রেশন করুন';
+};
 
-      $("find").onclick = async () => {
-        $("err2").textContent = "";
-        const k = en($("key").value);
-        if (!k) return ($("err2").textContent = "মোবাইল নম্বর বা আইডি লিখুন।");
-        const { data, error } = await SB.rpc("get_card", { p_key: k });
-        if (error)
-          return ($("err2").textContent = "সমস্যা হয়েছে, আবার চেষ্টা করুন।");
-        if (!data.length)
-          return ($("err2").textContent =
-            "এই তথ্যে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।");
-        showCard(data[0]);
-      };
+$('find').onclick = async () => {
+  $('err2').textContent = '';
+  const k = en($('key').value);
+  if (!k) return $('err2').textContent = 'মোবাইল নম্বর বা আইডি লিখুন।';
+  const { data, error } = await SB.rpc('get_card', { p_key: k });
+  if (error) return $('err2').textContent = 'সমস্যা হয়েছে, আবার চেষ্টা করুন।';
+  if (!data.length) return $('err2').textContent = 'এই তথ্যে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।';
+  showCard(data[0]);
+};
 
-      function fit() {
-        const s = Math.min(1, (innerWidth - 32) / 560);
-        $("card").style.transform = "scale(" + s + ")";
-        $("cw").style.width = 560 * s + "px";
-        $("cw").style.height = 350 * s + "px";
-      }
-      addEventListener("resize", fit);
+function fit() {
+  const s = Math.min(1, (innerWidth - 32) / 560);
+  $('card').style.transform = 'scale(' + s + ')';
+  $('cw').style.width = 560 * s + 'px'; $('cw').style.height = 350 * s + 'px';
+}
+addEventListener('resize', fit);
 
-      function showCard(r) {
-        last = r;
-        $("cn").textContent = r.full_name;
-        $("cr2").textContent = r.role;
-        $("cm").textContent = "মোবাইল: " + bn(r.mobile);
-        $("ci").textContent = r.institution;
-        $("cr").textContent = bn(r.reg_no);
-        $("cp").src =
-          r.photo_url ||
-          "data:image/svg+xml," +
-            encodeURIComponent(
-              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#1d1708"/><circle cx="5" cy="3.8" r="1.8" fill="#b8860b"/><path d="M1.5 9.5a3.5 3.5 0 0 1 7 0z" fill="#b8860b"/></svg>',
-            );
-        $("qr").innerHTML = "";
-        new QRCode($("qr"), {
-          text: r.reg_no,
-          width: 90,
-          height: 90,
-          colorDark: "#000",
-          colorLight: "#fff",
-        });
-        $("hero").classList.add("hide");
-        $("formView").classList.add("hide");
-        $("cardView").classList.remove("hide");
-        fit();
-        scrollTo(0, 0);
-      }
+function showCard(r) {
+  last = r;
+  $('cn').textContent = r.full_name;
+  $('cr2').textContent = r.role;
+  $('cm').textContent = 'মোবাইল: ' + bn(r.mobile);
+  $('ci').textContent = r.institution;
+  $('cr').textContent = bn(r.reg_no);
+  $('cp').src = r.photo_url || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#1d1708"/><circle cx="5" cy="3.8" r="1.8" fill="#b8860b"/><path d="M1.5 9.5a3.5 3.5 0 0 1 7 0z" fill="#b8860b"/></svg>');
+  $('qr').innerHTML = '';
+  new QRCode($('qr'), { text: r.reg_no, width: 90, height: 90, colorDark: '#000', colorLight: '#fff' });
+  $('hero').classList.add('hide'); $('formView').classList.add('hide'); $('cardView').classList.remove('hide');
+  fit(); scrollTo(0, 0);
+}
 
-      $("dl").onclick = async () => {
-        $("dl").disabled = true;
-        const c = await html2canvas($("card"), {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: null,
-          onclone: (d) => (d.getElementById("card").style.transform = "none"),
-        });
-        const a = document.createElement("a");
-        a.download = "GenZ-Utsob-" + last.reg_no + ".png";
-        a.href = c.toDataURL("image/png");
-        a.click();
-        $("dl").disabled = false;
-      };
-      const DEADLINE = new Date("2026-12-14T23:59:59+06:00");
-      const p2 = (n) => bn(String(n).padStart(2, "0"));
-      function tick() {
-        const ms = DEADLINE - Date.now();
-        if (ms <= 0) {
-          $("cdt").classList.add("hide");
-          $("cdx").textContent = "রেজিস্ট্রেশনের সময় শেষ হয়েছে।";
-          $("f").classList.add("hide");
-          $("cta").classList.add("hide");
-          $("live").classList.add("closed");
-          $("livet").textContent = "রেজিস্ট্রেশন সমাপ্ত";
-          return clearInterval(tm);
-        }
-        const s = Math.floor(ms / 1000);
-        $("cd_d").textContent = p2(Math.floor(s / 86400));
-        $("cd_h").textContent = p2(Math.floor((s % 86400) / 3600));
-        $("cd_m").textContent = p2(Math.floor((s % 3600) / 60));
-        $("cd_s").textContent = p2(s % 60);
-      }
-      const tm = setInterval(tick, 1000);
-      tick();
+$('dl').onclick = async () => {
+  $('dl').disabled = true;
+  const c = await html2canvas($('card'), { scale: 2, useCORS: true, backgroundColor: null, onclone: d => d.getElementById('card').style.transform = 'none' });
+  const a = document.createElement('a');
+  a.download = 'GenZ-Utsob-' + last.reg_no + '.png'; a.href = c.toDataURL('image/png'); a.click();
+  $('dl').disabled = false;
+};
+const DEADLINE = new Date('2026-12-14T23:59:59+06:00');
+const p2 = n => bn(String(n).padStart(2, '0'));
+function tick() {
+  const ms = DEADLINE - Date.now();
+  if (ms <= 0) {
+    $('cdt').classList.add('hide');
+    $('cdx').textContent = 'রেজিস্ট্রেশনের সময় শেষ হয়েছে।';
+    $('f').classList.add('hide');
+    $('cta').classList.add('hide');
+    $('live').classList.add('closed'); $('livet').textContent = 'রেজিস্ট্রেশন সমাপ্ত';
+    return clearInterval(tm);
+  }
+  const s = Math.floor(ms / 1000);
+  $('cd_d').textContent = p2(Math.floor(s / 86400));
+  $('cd_h').textContent = p2(Math.floor(s % 86400 / 3600));
+  $('cd_m').textContent = p2(Math.floor(s % 3600 / 60));
+  $('cd_s').textContent = p2(s % 60);
+}
+const tm = setInterval(tick, 1000); tick();
 
-      function openForm(target, focusId) {
-        $("formView").classList.remove("hide");
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target.scrollIntoView({
-          behavior: reduce ? "auto" : "smooth",
-          block: "start",
-        });
-        setTimeout(
-          () => $(focusId).focus({ preventScroll: true }),
-          reduce ? 0 : 500,
-        );
-      }
-      $("cta").onclick = () => openForm($("formView"), "full_name");
-      $("lk").onclick = (e) => {
-        e.preventDefault();
-        openForm($("key"), "key");
-      };
-      $("back").onclick = () => {
-        $("f").reset();
-        photoBlob = null;
-        $("whatsapp").disabled = false;
-        $("cardView").classList.add("hide");
-        $("hero").classList.remove("hide");
-        $("formView").classList.remove("hide");
-        scrollTo(0, 0);
-      };
-    </script>
-  </body>
+function openForm(target, focusId) {
+  $('formView').classList.remove('hide');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(() => $(focusId).focus({ preventScroll: true }), reduce ? 0 : 500);
+}
+$('cta').onclick = () => openForm($('formView'), 'full_name');
+$('lk').onclick = e => { e.preventDefault(); openForm($('key'), 'key'); };
+$('back').onclick = () => { $('f').reset(); photoBlob = null; $('whatsapp').disabled = false; $('cardView').classList.add('hide'); $('hero').classList.remove('hide'); $('formView').classList.remove('hide'); scrollTo(0, 0); };
+</script>
+</body>
 </html>
