@@ -23,7 +23,8 @@ table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{padding:8px;border-bottom:1px solid #2e2510;text-align:left;white-space:nowrap}
 th{color:var(--g)}
 .ok{color:#7be08a;font-weight:600}
-.hide{display:none}.msg{margin-top:8px;min-height:1.2em;font-weight:600}
+.hide{display:none}
+.del{background:none;color:#ff8a8a;border:1px solid #7a3a3a;padding:6px 12px}.msg{margin-top:8px;min-height:1.2em;font-weight:600}
 #reader{max-width:360px;margin-top:10px}
 </style>
 </head>
@@ -45,7 +46,7 @@ th{color:var(--g)}
       <span>উপস্থিত: <b id="s2">০</b></span>
       <span>পরিবার: <b id="s3">০</b></span>
       <span>শিশু (২-এর কম): <b id="s4">০</b></span>
-      <span style="margin-left:auto"><button class="alt" id="out">লগআউট</button></span>
+      <span style="margin-left:auto;display:flex;gap:8px"><button class="del" id="wipe">সবাইকে মুছুন</button><button class="alt" id="out">লগআউট</button></span>
     </div>
     <div class="box">
       <strong>উপস্থিতি মার্ক</strong>
@@ -64,7 +65,7 @@ th{color:var(--g)}
       </div>
       <div class="tw" style="margin-top:10px">
         <table>
-          <thead><tr><th>আইডি</th><th>নাম</th><th>সম্পর্ক</th><th>পরিবার</th><th>মোবাইল</th><th>উপস্থিতি</th></tr></thead>
+          <thead><tr><th>আইডি</th><th>নাম</th><th>সম্পর্ক</th><th>পরিবার</th><th>মোবাইল</th><th>উপস্থিতি</th><th></th></tr></thead>
           <tbody id="tb"></tbody>
         </table>
       </div>
@@ -110,11 +111,33 @@ function draw() {
   $('s2').textContent = bn(rows.filter(r => r.attended).length);
   $('s3').textContent = bn(new Set(rows.map(r => r.mobile)).size);
   $('s4').textContent = bn(rows.reduce((a, r) => a + (r.infants || 0), 0));
-  $('tb').innerHTML = list.map(r => `<tr><td>${esc(r.reg_no)}</td><td>${esc(r.full_name)}</td><td>${esc(r.relation)}</td><td>${esc(r.family_head)}</td><td>${esc(r.mobile)}</td><td>${r.attended ? '<span class="ok">উপস্থিত</span>' : `<button class="alt" data-r="${esc(r.reg_no)}">মার্ক করুন</button>`}</td></tr>`).join('')
-    || '<tr><td colspan="6">কোনো ফলাফল নেই।</td></tr>';
+  $('tb').innerHTML = list.map(r => `<tr><td>${esc(r.reg_no)}</td><td>${esc(r.full_name)}</td><td>${esc(r.relation)}</td><td>${esc(r.family_head)}</td><td>${esc(r.mobile)}</td><td>${r.attended ? '<span class="ok">উপস্থিত</span>' : `<button class="alt" data-r="${esc(r.reg_no)}">মার্ক করুন</button>`}</td><td><button class="del" data-d="${esc(r.reg_no)}">মুছুন</button></td></tr>`).join('')
+    || '<tr><td colspan="7">কোনো ফলাফল নেই।</td></tr>';
 }
 $('q').oninput = draw;
-$('tb').onclick = e => { const r = e.target.dataset.r; if (r) mark(r); };
+const photoPath = u => { const i = (u || '').indexOf('/photos/'); return i < 0 ? null : decodeURIComponent(u.slice(i + 8).split('?')[0]); };
+function say(ok, t) { $('am').style.color = ok ? '#7be08a' : '#ff8a8a'; $('am').textContent = t; }
+$('tb').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.r) return mark(b.dataset.r);
+  if (!b.dataset.d) return;
+  const r = rows.find(x => x.reg_no === b.dataset.d); if (!r) return;
+  if (!confirm(r.full_name + ' (' + r.reg_no + ') কে মুছে ফেলবেন? এটা ফেরানো যাবে না।')) return;
+  const { error } = await SB.from('registrations').delete().eq('id', r.id);
+  if (error) return say(false, 'মোছা যায়নি: ' + error.message);
+  const ph = photoPath(r.photo_url);
+  if (ph) await SB.storage.from('photos').remove([ph]);
+  await load(); say(true, r.full_name + ' মুছে ফেলা হয়েছে। এখন সে আবার রেজিস্ট্রেশন করতে পারবে।');
+};
+$('wipe').onclick = async () => {
+  if (!rows.length) return say(false, 'মোছার মতো কোনো রেজিস্ট্রেশন নেই।');
+  if (prompt('সব ' + bn(rows.length) + ' জনের রেজিস্ট্রেশন মুছে যাবে এবং আইডি আবার GZ-1001 থেকে শুরু হবে। নিশ্চিত করতে DELETE লিখুন:') !== 'DELETE') return;
+  const paths = rows.map(r => photoPath(r.photo_url)).filter(Boolean);
+  const { error } = await SB.from('registrations').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+  if (error) return say(false, 'মোছা যায়নি: ' + error.message);
+  for (let i = 0; i < paths.length; i += 100) await SB.storage.from('photos').remove(paths.slice(i, i + 100));
+  await load(); say(true, 'সব রেজিস্ট্রেশন মুছে ফেলা হয়েছে। আইডি আবার GZ-1001 থেকে শুরু হবে।');
+};
 
 async function mark(no) {
   no = no.trim().toUpperCase();

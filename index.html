@@ -70,17 +70,31 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 @media (max-width:420px){.hero h1{font-size:44px}.quote{border-radius:16px}}
 hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
 .cw{overflow:hidden;margin:0 auto 8px}
-.card{width:560px;height:350px;transform-origin:top left;position:relative;border-radius:18px;border:3px solid var(--g);background:radial-gradient(circle at 80% 10%,#3a2c08,#0a0804 60%);padding:18px 22px;color:var(--t)}
-.card .h{text-align:center;color:var(--g);font-size:26px;font-weight:700;line-height:1.1}
-.card .d{text-align:center;font-size:13px;opacity:.85;border-bottom:1px solid var(--g2);padding-bottom:8px}
-.card .b{display:flex;gap:16px;margin-top:14px;align-items:center}
-.cp{width:120px;height:120px;border-radius:12px;border:2px solid var(--g);object-fit:cover;background:#1d1708;flex:none}
-.card .i{flex:1;line-height:1.5;font-size:15px;min-width:0}
+.card{width:560px;height:350px;transform-origin:top left;position:relative;border-radius:20px;background:linear-gradient(135deg,#ffe38a,#b8860b 50%,#f5c542);padding:3px;color:var(--t)}
+.card .fr{position:relative;width:100%;height:100%;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 88% 18%,#3b2d0a,transparent 55%),radial-gradient(circle,#f5c54233 1px,transparent 1.6px) 0 0/22px 22px,#0a0804;border:1px solid #0a0804}
+.card .hd{display:flex;align-items:center;padding:10px 14px 4px}
+.card .lg{width:84px;flex:none}
+.card .lg svg{width:50px;height:44px;display:block}
+.card .ht{flex:1;text-align:center}
+.card .h{color:var(--g);font-size:30px;font-weight:700;line-height:1.15}
+.card .d{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px}
+.card .pb{background:linear-gradient(#ffe38a,#d9a520);color:#1a1204;font-weight:700;font-size:14px;border-radius:8px;padding:1px 14px}
+.card .dt{display:flex;align-items:center;gap:6px;border:1px solid #b8860b;color:#ffe38a;font-weight:700;font-size:14px;border-radius:8px;padding:1px 12px 1px 8px;background:#1a1405}
+.card .dt svg{width:15px;height:15px;display:block}
+.card .rb{width:84px;flex:none;text-align:center;background:linear-gradient(#ffe38a,#d9a520);color:#1a1204;font-weight:700;font-size:13px;border-radius:999px;padding:4px 2px}
+.card .pl{margin:4px 14px 0;text-align:center;font-size:12px;color:#e8cf86;border-top:1px solid #6b5416;border-bottom:1px solid #6b5416;padding:3px 0}
+.card .b{flex:1;display:flex;align-items:center;gap:14px;padding:0 16px}
+.card .ph{flex:none;padding:3px;border-radius:14px;background:linear-gradient(135deg,#ffe38a,#b8860b)}
+.cp{width:112px;height:112px;border-radius:11px;object-fit:cover;background:#1d1708;display:block}
+.card .i{flex:1;min-width:0;line-height:1.5;font-size:14px}
 .card .i div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .i .cn{font-size:24px;font-weight:700;color:var(--g);line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.qr{background:#fff;padding:5px;border-radius:6px;flex:none;width:100px;height:100px}
-.card .f{position:absolute;left:22px;right:22px;bottom:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--g2);padding-top:8px}
-.cr{font-size:22px;font-weight:700;color:var(--g);letter-spacing:1px}
+.card .i .idn{font-size:24px;font-weight:700;color:var(--g);line-height:1.3}
+.card .i .cn{font-size:19px;font-weight:700;color:#fff3cf;line-height:1.25;white-space:normal;max-height:48px;margin-bottom:2px}
+.card .qw{flex:none;text-align:center;font-size:11px;color:#e8cf86}
+.qr{background:#fff;padding:5px;border-radius:8px;width:100px;height:100px;margin-bottom:2px}
+.card .f{display:flex;justify-content:space-between;align-items:center;padding:7px 16px;background:linear-gradient(90deg,#ffe38a,#d9a520 60%,#ffe38a);color:#1a1204;font-weight:700}
+.og{font-size:15px}
+.card .f .mo{font-size:12px}
 .mem{border:1px solid var(--g2);border-radius:12px;padding:6px 12px 14px;margin:14px 0;background:#0c0a06}
 .mem h3{color:var(--g);margin:6px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:center}
 .mem .rm{width:auto;margin:0;padding:4px 12px;background:none;color:#ff8a8a;border:1px solid #7a3a3a;font-size:13px}
@@ -288,10 +302,14 @@ function fit() {
 addEventListener('resize', fit);
 
 function cardHTML(r) {
-  return `<div class="card"><div class="h">জেন-জি উৎসব</div><div class="d">পর্ব-০১ · ৩১-১২-২০২৬</div>
-  <div class="b"><img class="cp" alt="ছবি" crossorigin="anonymous" src="${r.photo_url ? esc(r.photo_url) : AV}">
-  <div class="i"><div class="cn">${esc(r.full_name)}</div><div>${esc(r.role)}</div><div>পরিবার: ${esc(r.family_head || '')}</div><div>মোবাইল: ${bn(r.mobile)}</div></div><div class="qr"></div></div>
-  <div class="f"><span class="cr">${bn(r.reg_no)}</span><span style="font-size:12px;opacity:.8">শিক্ষা · শান্তি · সংস্কৃতি</span></div></div>`;
+  return `<div class="card"><div class="fr">
+  <div class="hd"><div class="lg"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4 6 15l26 11 26-11z" fill="#f5c542"/><path d="M16 22v9c0 4 7 7 16 7s16-3 16-7v-9l-16 7z" fill="#b8860b"/><path d="M8 44q12-6 24 0 12-6 24 0v8q-12-6-24 0-12-6-24 0z" fill="#f5c542"/></svg></div>
+  <div class="ht"><div class="h">জেন-জি উৎসব</div><div class="d"><span class="pb">পর্ব-০১</span><span class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>৩১-১২-২০২৬</span></div></div><div class="rb">${esc(r.role)}</div></div>
+  <div class="pl">স্থান: অলুয়া (সরকার বাড়ি), ব্রাহ্মণপাড়া, কুমিল্লা</div>
+  <div class="b"><div class="ph"><img class="cp" alt="ছবি" crossorigin="anonymous" src="${r.photo_url ? esc(r.photo_url) : AV}"></div>
+  <div class="i"><div class="idn">আইডি নংঃ ${bn(r.reg_no)}</div><div class="cn">${esc(r.full_name)}</div><div>পিতা: ${esc(r.father_name || '')}</div><div>পরিবার: ${esc(r.family_head || '')}</div><div>মোবাইল: ${bn(r.mobile)}</div></div>
+  <div class="qw"><div class="qr"></div>স্ক্যান করুন</div></div>
+  <div class="f"><span class="og">আয়োজনেঃ সরকার Gen-Z, অলুয়া</span><span class="mo">শিক্ষা · শান্তি · সংস্কৃতি</span></div></div></div>`;
 }
 function showCards(rows) {
   last = rows;
