@@ -1,375 +1,1161 @@
 <!doctype html>
 <html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>জেন-জি উৎসব | রেজিস্ট্রেশন</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--g:#f5c542;--g2:#b8860b;--c:#15120b;--t:#f3ead2}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0,#2b2208,#000 70%);color:var(--t);font-family:'Hind Siliguri',sans-serif;min-height:100vh}
-.w{max-width:620px;margin:auto;padding:16px}
-.top{text-align:center;font-size:15px;opacity:.85}
-h1{color:var(--g);text-align:center;font-size:38px;margin:4px 0;text-shadow:0 0 18px #b8860b88}
-.sub{text-align:center;margin:0 0 16px;font-weight:600}
-.box{background:var(--c);border:1px solid var(--g2);border-radius:14px;padding:16px}
-label{display:block;margin:12px 0 4px;font-weight:600}
-input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #5a4a1a;background:#0c0a06;color:var(--t);font:inherit}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chips label{display:inline-flex;gap:5px;align-items:center;margin:6px 12px 0 0;font-weight:400}
-.chips input{width:auto}
-.chk{display:flex;gap:6px;align-items:center;font-weight:400;margin-top:6px}.chk input{width:auto}
-button{background:linear-gradient(#f5c542,#b8860b);color:#000;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:700;width:100%;margin-top:14px;cursor:pointer}
-button:disabled{opacity:.6}
-.alt{background:none;color:var(--g);border:1px solid var(--g2)}
-.err{color:#ff8a8a;margin-top:10px;min-height:1em}
-.hide{display:none}
-#cd{text-align:center;border:1px solid var(--g2);border-radius:12px;padding:10px;margin-bottom:6px;background:#0c0a06}
-#cd .tm{display:flex;justify-content:center;gap:10px;margin-top:6px}
-#cd .tm div{min-width:62px;background:#1d1708;border:1px solid var(--g2);border-radius:10px;padding:6px 4px;font-size:12px}
-#cd .tm b{display:block;font-size:26px;color:var(--g);line-height:1.2}
-#cdx{color:#ff8a8a;font-weight:600}
-.hero{text-align:center;padding:10px 0 20px}
-.hero h1{font-size:48px;margin:2px 0}
-.hero .sub{margin:0 0 10px;font-size:18px}
-.hero #cd{max-width:420px;margin:10px auto 0}
-.live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--g2);border-radius:999px;padding:5px 16px;color:var(--g);font-weight:700;margin:4px 0}
-.live.closed{color:#ff8a8a;border-color:#7a3a3a}
-.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pl 1.6s infinite}
-.live.closed .dot{background:#ff8a8a;animation:none}
-@keyframes pl{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.dot{animation:none}}
-.quote{margin:8px 0 6px;opacity:.9}
-#cta{max-width:340px;font-size:20px;padding:14px;margin:16px auto 10px;display:block}
-.lk{color:var(--g);font-size:14px}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#f5c542aa 1px,transparent 1.6px),radial-gradient(circle,#f5c54266 1px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,45px 60px;opacity:.45}
-.w{position:relative}
-.hero{position:relative;border:1px solid var(--g2);border-radius:18px;padding:22px 14px 24px;margin:6px 0 14px;background:linear-gradient(#1b1507,#0b0905)}
-.hero::before,.hero::after{content:"";position:absolute;width:48px;height:48px;border:3px solid var(--g);pointer-events:none}
-.hero::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
-.hero::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 18px 0}
-.logo{width:64px;height:56px;display:block;margin:0 auto}
-.motto{display:inline-block;margin:6px 0 12px;padding:2px 14px;border:1px solid var(--g2);border-radius:999px;font-size:12px;color:var(--g)}
-.top{display:flex;align-items:center;justify-content:center;gap:10px;opacity:1;font-size:15px}
-.top i{flex:1;max-width:70px;height:1px;background:var(--g2)}
-.hero h1{font-size:54px;line-height:1.25;margin:4px 0 2px;color:transparent;text-shadow:none;background:linear-gradient(#ffe9a0,#f5c542 55%,#b8860b);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #b8860b99)}
-.rib{display:inline-block;margin:8px 0;padding:6px 40px;color:#1a1204;font-weight:700;font-size:22px;background:linear-gradient(#ffe38a,#d9a520);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
-.date{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;margin:4px 0 12px}
-.quote{display:inline-block;border:1px solid var(--g);border-radius:999px;padding:8px 18px;margin:12px 0 4px;font-size:15px;opacity:1}
-#cta{box-shadow:0 0 26px #f5c54255}
-#cta:hover{filter:brightness(1.08)}
-.place{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;margin:0 0 12px;line-height:1.4}
-.dl{font-size:14px}
-.dl b{display:block;width:max-content;max-width:100%;margin:6px auto 2px;padding:5px 16px;border-radius:8px;background:#8a1212;color:#fff;border:1px solid #ff6b6b;font-size:22px;animation:bk 1.2s steps(1) infinite}
-@keyframes bk{50%{background:#f5c542;color:#2a0505;border-color:#f5c542}}
-@media (prefers-reduced-motion:reduce){.dl b{animation:none}}
-#guide h2{color:var(--g);margin:0 0 8px;font-size:22px}
-.gl{padding-left:22px;line-height:1.85;margin:0 0 10px}
-@media (max-width:420px){.hero h1{font-size:44px}.quote{border-radius:16px}}
-hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
-.cw{overflow:hidden;margin:0 auto 8px}
-.card{width:560px;height:350px;transform-origin:top left;position:relative;border-radius:20px;background:linear-gradient(135deg,#ffe38a,#b8860b 50%,#f5c542);padding:3px;color:var(--t)}
-.card .fr{position:relative;width:100%;height:100%;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 88% 18%,#3b2d0a,transparent 55%),radial-gradient(circle,#f5c54233 1px,transparent 1.6px) 0 0/22px 22px,#0a0804;border:1px solid #0a0804}
-.card .hd{display:flex;align-items:center;padding:10px 14px 4px}
-.card .lg{width:84px;flex:none}
-.card .lg svg{width:50px;height:44px;display:block}
-.card .ht{flex:1;text-align:center}
-.card .h{color:var(--g);font-size:30px;font-weight:700;line-height:1.15}
-.card .d{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px}
-.card .pb{background:linear-gradient(#ffe38a,#d9a520);color:#1a1204;font-weight:700;font-size:14px;border-radius:8px;padding:1px 14px}
-.card .dt{display:flex;align-items:center;gap:6px;border:1px solid #b8860b;color:#ffe38a;font-weight:700;font-size:14px;border-radius:8px;padding:1px 12px 1px 8px;background:#1a1405}
-.card .dt svg{width:15px;height:15px;display:block}
-.card .rb{width:84px;flex:none;text-align:center;background:linear-gradient(#ffe38a,#d9a520);color:#1a1204;font-weight:700;font-size:13px;border-radius:999px;padding:4px 2px}
-.card .pl{margin:4px 14px 0;text-align:center;font-size:12px;color:#e8cf86;border-top:1px solid #6b5416;border-bottom:1px solid #6b5416;padding:3px 0}
-.card .b{flex:1;display:flex;align-items:center;gap:14px;padding:0 16px}
-.card .ph{flex:none;padding:3px;border-radius:14px;background:linear-gradient(135deg,#ffe38a,#b8860b)}
-.cp{width:112px;height:112px;border-radius:11px;object-fit:cover;background:#1d1708;display:block}
-.card .i{flex:1;min-width:0;line-height:1.5;font-size:14px}
-.card .i div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .i .idn{font-size:24px;font-weight:700;color:var(--g);line-height:1.3}
-.card .i .cn{font-size:19px;font-weight:700;color:#fff3cf;line-height:1.25;white-space:normal;max-height:48px;margin-bottom:2px}
-.card .qw{flex:none;text-align:center;font-size:11px;color:#e8cf86}
-.qr{background:#fff;padding:5px;border-radius:8px;width:100px;height:100px;margin-bottom:2px}
-.card .f{display:flex;justify-content:space-between;align-items:center;padding:7px 16px;background:linear-gradient(90deg,#ffe38a,#d9a520 60%,#ffe38a);color:#1a1204;font-weight:700}
-.og{font-size:15px}
-.card .f .mo{font-size:12px}
-.mem{border:1px solid var(--g2);border-radius:12px;padding:6px 12px 14px;margin:14px 0;background:#0c0a06}
-.mem h3{color:var(--g);margin:6px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:center}
-.mem .rm{width:auto;margin:0;padding:4px 12px;background:none;color:#ff8a8a;border:1px solid #7a3a3a;font-size:13px}
-.mem label{display:block;margin:10px 0 0;font-weight:600}
-.mem input,.mem select{margin-top:4px;font-weight:400}
-.mem .chips .lb{margin-top:10px;font-weight:600}
-.mem .chips label{display:inline-flex;font-weight:400;margin:6px 12px 0 0}
-.mem .chips input{width:auto;margin:0}
-.dl1{font-size:14px}
-</style>
-</head>
-<body>
-<div class="w">
-  <section class="hero" id="hero">
-    <svg class="logo" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4 6 15l26 11 26-11z" fill="#f5c542"/><path d="M16 22v9c0 4 7 7 16 7s16-3 16-7v-9l-16 7z" fill="#b8860b"/><path d="M8 44q12-6 24 0 12-6 24 0v8q-12-6-24 0-12-6-24 0z" fill="#f5c542"/></svg>
-    <div class="motto">শিক্ষা · শান্তি · সংস্কৃতি</div>
-    <div class="top"><i></i><span>বিসমিল্লাহির রাহমানির রাহীম</span><i></i></div>
-    <h1>জেন-জি উৎসব</h1>
-    <div class="rib">পর্ব-০১</div>
-    <div class="date"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>৩১-১২-২০২৬</span></div>
-    <div class="place"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>স্থান: অলুয়া (সরকার বাড়ি), ব্রাহ্মণপাড়া, কুমিল্লা</span></div>
-    <div class="live" id="live"><span class="dot"></span><span id="livet">রেজিস্ট্রেশন চলছে</span></div>
-    <p class="quote">সকলের স্বতঃস্ফূর্ত অংশগ্রহণ আমাদের একান্ত কাম্য।</p>
-    <div id="cd">
-      <div class="dl">রেজিস্ট্রেশনের শেষ তারিখ<b>১৪ ডিসেম্বর ২০২৬</b></div>
-      <div class="tm" id="cdt" role="timer" aria-live="off">
-        <div><b id="cd_d">০০</b>দিন</div>
-        <div><b id="cd_h">০০</b>ঘণ্টা</div>
-        <div><b id="cd_m">০০</b>মিনিট</div>
-        <div><b id="cd_s">০০</b>সেকেন্ড</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>জেন-জি উৎসব | রেজিস্ট্রেশন</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --g: #f5c542;
+        --g2: #b8860b;
+        --c: #15120b;
+        --t: #f3ead2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 50% 0, #2b2208, #000 70%);
+        color: var(--t);
+        font-family: "Hind Siliguri", sans-serif;
+        min-height: 100vh;
+      }
+      .w {
+        max-width: 620px;
+        margin: auto;
+        padding: 16px;
+      }
+      .top {
+        text-align: center;
+        font-size: 15px;
+        opacity: 0.85;
+      }
+      h1 {
+        color: var(--g);
+        text-align: center;
+        font-size: 38px;
+        margin: 4px 0;
+        text-shadow: 0 0 18px #b8860b88;
+      }
+      .sub {
+        text-align: center;
+        margin: 0 0 16px;
+        font-weight: 600;
+      }
+      .box {
+        background: var(--c);
+        border: 1px solid var(--g2);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      label {
+        display: block;
+        margin: 12px 0 4px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #5a4a1a;
+        background: #0c0a06;
+        color: var(--t);
+        font: inherit;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus,
+      button:focus-visible {
+        outline: 2px solid var(--g);
+        outline-offset: 1px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .chips label {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        margin: 6px 12px 0 0;
+        font-weight: 400;
+      }
+      .chips input {
+        width: auto;
+      }
+      .chk {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 400;
+        margin-top: 6px;
+      }
+      .chk input {
+        width: auto;
+      }
+      button {
+        background: linear-gradient(#f5c542, #b8860b);
+        color: #000;
+        border: 0;
+        border-radius: 8px;
+        padding: 12px;
+        font: inherit;
+        font-weight: 700;
+        width: 100%;
+        margin-top: 14px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      .alt {
+        background: none;
+        color: var(--g);
+        border: 1px solid var(--g2);
+      }
+      .err {
+        color: #ff8a8a;
+        margin-top: 10px;
+        min-height: 1em;
+      }
+      .hide {
+        display: none;
+      }
+      #cd {
+        text-align: center;
+        border: 1px solid var(--g2);
+        border-radius: 12px;
+        padding: 10px;
+        margin-bottom: 6px;
+        background: #0c0a06;
+      }
+      #cd .tm {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      #cd .tm div {
+        min-width: 62px;
+        background: #1d1708;
+        border: 1px solid var(--g2);
+        border-radius: 10px;
+        padding: 6px 4px;
+        font-size: 12px;
+      }
+      #cd .tm b {
+        display: block;
+        font-size: 26px;
+        color: var(--g);
+        line-height: 1.2;
+      }
+      #cdx {
+        color: #ff8a8a;
+        font-weight: 600;
+      }
+      .hero {
+        text-align: center;
+        padding: 10px 0 20px;
+      }
+      .hero h1 {
+        font-size: 48px;
+        margin: 2px 0;
+      }
+      .hero .sub {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      .hero #cd {
+        max-width: 420px;
+        margin: 10px auto 0;
+      }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--g2);
+        border-radius: 999px;
+        padding: 5px 16px;
+        color: var(--g);
+        font-weight: 700;
+        margin: 4px 0;
+      }
+      .live.closed {
+        color: #ff8a8a;
+        border-color: #7a3a3a;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #4ade80;
+        animation: pl 1.6s infinite;
+      }
+      .live.closed .dot {
+        background: #ff8a8a;
+        animation: none;
+      }
+      @keyframes pl {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dot {
+          animation: none;
+        }
+      }
+      .quote {
+        margin: 8px 0 6px;
+        opacity: 0.9;
+      }
+      #cta {
+        max-width: 340px;
+        font-size: 20px;
+        padding: 14px;
+        margin: 16px auto 10px;
+        display: block;
+      }
+      .lk {
+        color: var(--g);
+        font-size: 14px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle, #f5c542aa 1px, transparent 1.6px),
+          radial-gradient(circle, #f5c54266 1px, transparent 1.6px);
+        background-size:
+          90px 90px,
+          140px 140px;
+        background-position:
+          0 0,
+          45px 60px;
+        opacity: 0.45;
+      }
+      .w {
+        position: relative;
+      }
+      .hero {
+        position: relative;
+        border: 1px solid var(--g2);
+        border-radius: 18px;
+        padding: 22px 14px 24px;
+        margin: 6px 0 14px;
+        background: linear-gradient(#1b1507, #0b0905);
+      }
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        border: 3px solid var(--g);
+        pointer-events: none;
+      }
+      .hero::before {
+        top: -2px;
+        left: -2px;
+        border-right: 0;
+        border-bottom: 0;
+        border-radius: 18px 0 0 0;
+      }
+      .hero::after {
+        bottom: -2px;
+        right: -2px;
+        border-left: 0;
+        border-top: 0;
+        border-radius: 0 0 18px 0;
+      }
+      .logo {
+        width: 64px;
+        height: 56px;
+        display: block;
+        margin: 0 auto;
+      }
+      .motto {
+        display: inline-block;
+        margin: 6px 0 12px;
+        padding: 2px 14px;
+        border: 1px solid var(--g2);
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--g);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        opacity: 1;
+        font-size: 15px;
+      }
+      .top i {
+        flex: 1;
+        max-width: 70px;
+        height: 1px;
+        background: var(--g2);
+      }
+      .hero h1 {
+        font-size: 54px;
+        line-height: 1.25;
+        margin: 4px 0 2px;
+        color: transparent;
+        text-shadow: none;
+        background: linear-gradient(#ffe9a0, #f5c542 55%, #b8860b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 0 14px #b8860b99);
+      }
+      .rib {
+        display: inline-block;
+        margin: 8px 0;
+        padding: 6px 40px;
+        color: #1a1204;
+        font-weight: 700;
+        font-size: 22px;
+        background: linear-gradient(#ffe38a, #d9a520);
+        clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+      }
+      .date {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 4px 0 12px;
+      }
+      .quote {
+        display: inline-block;
+        border: 1px solid var(--g);
+        border-radius: 999px;
+        padding: 8px 18px;
+        margin: 12px 0 4px;
+        font-size: 15px;
+        opacity: 1;
+      }
+      #cta {
+        box-shadow: 0 0 26px #f5c54255;
+      }
+      #cta:hover {
+        filter: brightness(1.08);
+      }
+      .place {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 12px;
+        line-height: 1.4;
+      }
+      .dl {
+        font-size: 14px;
+      }
+      .dl b {
+        display: block;
+        width: max-content;
+        max-width: 100%;
+        margin: 6px auto 2px;
+        padding: 5px 16px;
+        border-radius: 8px;
+        background: #8a1212;
+        color: #fff;
+        border: 1px solid #ff6b6b;
+        font-size: 22px;
+        animation: bk 1.2s steps(1) infinite;
+      }
+      @keyframes bk {
+        50% {
+          background: #f5c542;
+          color: #2a0505;
+          border-color: #f5c542;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dl b {
+          animation: none;
+        }
+      }
+      #guide h2 {
+        color: var(--g);
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      .gl {
+        padding-left: 22px;
+        line-height: 1.85;
+        margin: 0 0 10px;
+      }
+      @media (max-width: 420px) {
+        .hero h1 {
+          font-size: 44px;
+        }
+        .quote {
+          border-radius: 16px;
+        }
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #3a2f10;
+        margin: 18px 0;
+      }
+      .cw {
+        overflow: hidden;
+        margin: 0 auto 8px;
+      }
+      .card {
+        width: 560px;
+        height: 350px;
+        transform-origin: top left;
+        position: relative;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #ffe38a, #b8860b 50%, #f5c542);
+        padding: 3px;
+        color: var(--t);
+      }
+      .card .fr {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 17px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(circle at 88% 18%, #3b2d0a, transparent 55%),
+          radial-gradient(circle, #f5c54233 1px, transparent 1.6px) 0 0/22px
+            22px,
+          #0a0804;
+        border: 1px solid #0a0804;
+      }
+      .card .hd {
+        display: flex;
+        align-items: center;
+        padding: 10px 14px 4px;
+      }
+      .card .lg {
+        width: 84px;
+        flex: none;
+      }
+      .card .lg svg {
+        width: 50px;
+        height: 44px;
+        display: block;
+      }
+      .card .ht {
+        flex: 1;
+        text-align: center;
+      }
+      .card .h {
+        color: var(--g);
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .card .d {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .card .pb {
+        background: linear-gradient(#ffe38a, #d9a520);
+        color: #1a1204;
+        font-weight: 700;
+        font-size: 14px;
+        border-radius: 8px;
+        padding: 1px 14px;
+      }
+      .card .dt {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #b8860b;
+        color: #ffe38a;
+        font-weight: 700;
+        font-size: 14px;
+        border-radius: 8px;
+        padding: 1px 12px 1px 8px;
+        background: #1a1405;
+      }
+      .card .dt svg {
+        width: 15px;
+        height: 15px;
+        display: block;
+      }
+      .card .rb {
+        width: 84px;
+        flex: none;
+        text-align: center;
+        background: linear-gradient(#ffe38a, #d9a520);
+        color: #1a1204;
+        font-weight: 700;
+        font-size: 13px;
+        border-radius: 999px;
+        padding: 4px 2px;
+      }
+      .card .pl {
+        margin: 4px 14px 0;
+        text-align: center;
+        font-size: 12px;
+        color: #e8cf86;
+        border-top: 1px solid #6b5416;
+        border-bottom: 1px solid #6b5416;
+        padding: 3px 0;
+      }
+      .card .b {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 16px;
+      }
+      .card .ph {
+        flex: none;
+        padding: 3px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #ffe38a, #b8860b);
+      }
+      .cp {
+        width: 112px;
+        height: 112px;
+        border-radius: 11px;
+        object-fit: cover;
+        background: #1d1708;
+        display: block;
+      }
+      .card .i {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      .card .i div {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .card .i .idn {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--g);
+        line-height: 1.3;
+      }
+      .card .i .cn {
+        font-size: 19px;
+        font-weight: 700;
+        color: #fff3cf;
+        line-height: 1.25;
+        white-space: normal;
+        max-height: 48px;
+        margin-bottom: 2px;
+      }
+      .card .qw {
+        flex: none;
+        text-align: center;
+        font-size: 11px;
+        color: #e8cf86;
+      }
+      .qr {
+        background: #fff;
+        padding: 5px;
+        border-radius: 8px;
+        width: 100px;
+        height: 100px;
+        margin-bottom: 2px;
+      }
+      .card .f {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 7px 16px;
+        background: linear-gradient(90deg, #ffe38a, #d9a520 60%, #ffe38a);
+        color: #1a1204;
+        font-weight: 700;
+      }
+      .og {
+        font-size: 15px;
+      }
+      .card .f .mo {
+        font-size: 12px;
+      }
+      .mem {
+        border: 1px solid var(--g2);
+        border-radius: 12px;
+        padding: 6px 12px 14px;
+        margin: 14px 0;
+        background: #0c0a06;
+      }
+      .mem h3 {
+        color: var(--g);
+        margin: 6px 0 0;
+        font-size: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .mem .rm {
+        width: auto;
+        margin: 0;
+        padding: 4px 12px;
+        background: none;
+        color: #ff8a8a;
+        border: 1px solid #7a3a3a;
+        font-size: 13px;
+      }
+      .mem label {
+        display: block;
+        margin: 10px 0 0;
+        font-weight: 600;
+      }
+      .mem input,
+      .mem select {
+        margin-top: 4px;
+        font-weight: 400;
+      }
+      .mem .chips .lb {
+        margin-top: 10px;
+        font-weight: 600;
+      }
+      .mem .chips label {
+        display: inline-flex;
+        font-weight: 400;
+        margin: 6px 12px 0 0;
+      }
+      .mem .chips input {
+        width: auto;
+        margin: 0;
+      }
+      .dl1 {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="w">
+      <section class="hero" id="hero">
+        <svg class="logo" viewBox="0 0 64 56" aria-hidden="true">
+          <path d="M32 4 6 15l26 11 26-11z" fill="#f5c542" />
+          <path d="M16 22v9c0 4 7 7 16 7s16-3 16-7v-9l-16 7z" fill="#b8860b" />
+          <path
+            d="M8 44q12-6 24 0 12-6 24 0v8q-12-6-24 0-12-6-24 0z"
+            fill="#f5c542"
+          />
+        </svg>
+        <div class="motto">শিক্ষা · শান্তি · সংস্কৃতি</div>
+        <div class="top">
+          <i></i><span>বিসমিল্লাহির রাহমানির রাহীম</span><i></i>
+        </div>
+        <h1>জেন-জি উৎসব</h1>
+        <div class="rib">পর্ব-০১</div>
+        <div class="date">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#f5c542"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4" /></svg
+          ><span>৩১-১২-২০২৬</span>
+        </div>
+        <div class="place">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#f5c542"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" />
+            <circle cx="12" cy="10" r="2.5" /></svg
+          ><span>স্থান: অলুয়া (সরকার বাড়ি), ব্রাহ্মণপাড়া, কুমিল্লা</span>
+        </div>
+        <div class="live" id="live">
+          <span class="dot"></span><span id="livet">রেজিস্ট্রেশন চলছে</span>
+        </div>
+        <p class="quote">সকলের স্বতঃস্ফূর্ত অংশগ্রহণ আমাদের একান্ত কাম্য।</p>
+        <div id="cd">
+          <div class="dl">রেজিস্ট্রেশনের শেষ তারিখ<b>১৪ ডিসেম্বর ২০২৬</b></div>
+          <div class="tm" id="cdt" role="timer" aria-live="off">
+            <div><b id="cd_d">০০</b>দিন</div>
+            <div><b id="cd_h">০০</b>ঘণ্টা</div>
+            <div><b id="cd_m">০০</b>মিনিট</div>
+            <div><b id="cd_s">০০</b>সেকেন্ড</div>
+          </div>
+          <div id="cdx"></div>
+        </div>
+        <button id="cta" type="button">রেজিস্ট্রেশন করুন</button>
+        <a href="#key" id="lk" class="lk"
+          >আগে রেজিস্ট্রেশন করেছেন? কার্ড খুঁজুন</a
+        >
+      </section>
+
+      <div id="guide" class="box hide">
+        <h2>রেজিস্ট্রেশনের নির্দেশিকা</h2>
+        <ol class="gl">
+          <li>* চিহ্নিত সব ঘর অবশ্যই পূরণ করতে হবে।</li>
+          <li>
+            নাম, বাবার নাম ও মোবাইল নম্বর সঠিক দিন। এগুলো আইডি কার্ডে ও যাচাইয়ে
+            ব্যবহার হবে।
+          </li>
+          <li>
+            একটি মোবাইল নম্বর দিয়ে পরিবারের সর্বোচ্চ ১০ জনকে রেজিস্ট্রেশন করা
+            যাবে। প্রত্যেক সদস্যের আলাদা আইডি কার্ড হবে।
+          </li>
+          <li>
+            ২ বছরের কম বয়সী শিশুদের কার্ড লাগবে না, শুধু তাদের সংখ্যা লিখুন।
+          </li>
+          <li>
+            সম্ভব হলে প্রত্যেকের স্পষ্ট একটি ছবি দিন, ছবি আইডি কার্ডে বসবে।
+          </li>
+          <li>
+            রেজিস্ট্রেশন শেষে সবার ডিজিটাল আইডি কার্ড আসবে। কার্ডগুলো ডাউনলোড
+            করে রাখুন। হারিয়ে ফেললে মোবাইল নম্বর বা আইডি দিয়ে আবার বের করা
+            যাবে।
+          </li>
+          <li>
+            অনুষ্ঠানের দিন প্রত্যেকের কার্ডের QR কোড (মোবাইলে বা প্রিন্ট করে)
+            দেখিয়ে প্রবেশ করতে হবে।
+          </li>
+          <li>
+            রেজিস্ট্রেশনের শেষ তারিখ ১৪ ডিসেম্বর ২০২৬। এরপর রেজিস্ট্রেশন করা
+            যাবে না।
+          </li>
+        </ol>
+        <label class="chk"
+          ><input type="checkbox" id="gok" /> আমি নির্দেশিকা পড়েছি ও সম্মত
+          আছি</label
+        >
+        <button id="gnext" type="button" disabled>ফর্মে যান</button>
       </div>
-      <div id="cdx"></div>
+
+      <div id="formView" class="box hide">
+        <form id="f" novalidate>
+          <label for="family_head">কর্তার নাম *</label>
+          <input id="family_head" required />
+          <label for="mobile">মোবাইল নম্বর * (যিনি রেজিস্ট্রেশন করছেন)</label>
+          <input
+            id="mobile"
+            inputmode="numeric"
+            placeholder="01XXXXXXXXX"
+            required
+          />
+          <div id="members"></div>
+          <button class="alt" id="addm" type="button">
+            + আরেকজন সদস্য যোগ করুন
+          </button>
+          <div
+            id="mc"
+            style="text-align: center; font-size: 13px; margin-top: 6px"
+          ></div>
+          <label for="infants"
+            >২ বছরের কম বয়সী শিশুর সংখ্যা (কার্ড লাগবে না)</label
+          >
+          <input id="infants" type="number" min="0" max="10" value="0" />
+          <label for="comment">মন্তব্য / পরামর্শ</label>
+          <textarea id="comment" rows="3"></textarea>
+          <div class="err" id="err" role="alert"></div>
+          <button id="go" type="submit">রেজিস্ট্রেশন করুন</button>
+        </form>
+      </div>
+
+      <div id="findView" class="box hide">
+        <label for="key">আগে রেজিস্ট্রেশন করেছেন? কার্ড আবার বের করুন</label>
+        <input id="key" placeholder="মোবাইল নম্বর বা আইডি (GZ-1001)" />
+        <button class="alt" id="find" type="button">কার্ড খুঁজুন</button>
+        <div class="err" id="err2" role="alert"></div>
+      </div>
+
+      <div id="cardView" class="hide">
+        <p class="sub" id="ctitle"></p>
+        <div id="cards"></div>
+        <button id="dlall" type="button">সব কার্ড ডাউনলোড করুন</button>
+        <button class="alt" id="back" type="button">নতুন রেজিস্ট্রেশন</button>
+      </div>
     </div>
-    <button id="cta" type="button">রেজিস্ট্রেশন করুন</button>
-    <a href="#key" id="lk" class="lk">আগে রেজিস্ট্রেশন করেছেন? কার্ড খুঁজুন</a>
-  </section>
 
-  <div id="guide" class="box hide">
-    <h2>রেজিস্ট্রেশনের নির্দেশিকা</h2>
-    <ol class="gl">
-      <li>* চিহ্নিত সব ঘর অবশ্যই পূরণ করতে হবে।</li>
-      <li>নাম, বাবার নাম ও মোবাইল নম্বর সঠিক দিন। এগুলো আইডি কার্ডে ও যাচাইয়ে ব্যবহার হবে।</li>
-      <li>একটি মোবাইল নম্বর দিয়ে পরিবারের সর্বোচ্চ ১০ জনকে রেজিস্ট্রেশন করা যাবে। প্রত্যেক সদস্যের আলাদা আইডি কার্ড হবে।</li>
-      <li>২ বছরের কম বয়সী শিশুদের কার্ড লাগবে না, শুধু তাদের সংখ্যা লিখুন।</li>
-      <li>সম্ভব হলে প্রত্যেকের স্পষ্ট একটি ছবি দিন, ছবি আইডি কার্ডে বসবে।</li>
-      <li>রেজিস্ট্রেশন শেষে সবার ডিজিটাল আইডি কার্ড আসবে। কার্ডগুলো ডাউনলোড করে রাখুন। হারিয়ে ফেললে মোবাইল নম্বর বা আইডি দিয়ে আবার বের করা যাবে।</li>
-      <li>অনুষ্ঠানের দিন প্রত্যেকের কার্ডের QR কোড (মোবাইলে বা প্রিন্ট করে) দেখিয়ে প্রবেশ করতে হবে।</li>
-      <li>রেজিস্ট্রেশনের শেষ তারিখ ১৪ ডিসেম্বর ২০২৬। এরপর রেজিস্ট্রেশন করা যাবে না।</li>
-    </ol>
-    <label class="chk"><input type="checkbox" id="gok"> আমি নির্দেশিকা পড়েছি ও সম্মত আছি</label>
-    <button id="gnext" type="button" disabled>ফর্মে যান</button>
-  </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+      const SUPABASE_URL = "https://etpmalbkuexfqazfzain.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_iZ7x9xZHXvll_aoV6Ag6BA_AgEGRzrn";
+      const SB = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const $ = (id) => document.getElementById(id);
+      const en = (s) =>
+        (s || "")
+          .replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d))
+          .replace(/\s+/g, "");
+      const bn = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+      let last = [];
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const MAX = 10;
+      const opt = (a) => a.map((x) => `<option>${x}</option>`).join("");
+      const REL = [
+        "স্বামী/স্ত্রী",
+        "ছেলে",
+        "মেয়ে",
+        "বাবা",
+        "মা",
+        "ভাই",
+        "বোন",
+        "দাদা/দাদি",
+        "নানা/নানি",
+        "অন্যান্য",
+      ];
+      const MAR = ["অবিবাহিত", "বিবাহিত", "বিধবা/বিপত্নীক", "তালাকপ্রাপ্ত"];
+      const INT = [
+        "গান",
+        "আবৃত্তি",
+        "নাটক",
+        "খেলাধুলা",
+        "কুইজ",
+        "বিতর্ক",
+        "অন্যান্য",
+      ];
+      const AV =
+        "data:image/svg+xml," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#1d1708"/><circle cx="5" cy="3.8" r="1.8" fill="#b8860b"/><path d="M1.5 9.5a3.5 3.5 0 0 1 7 0z" fill="#b8860b"/></svg>',
+        );
 
-  <div id="formView" class="box hide">
-    <form id="f" novalidate>
-      <label for="family_head">বাড়ির প্রধানের নাম / শাখা *</label>
-      <input id="family_head" required>
-      <label for="mobile">মোবাইল নম্বর * (পরিবারের সবার জন্য একটিই)</label>
-      <input id="mobile" inputmode="numeric" placeholder="01XXXXXXXXX" required>
-      <div id="members"></div>
-      <button class="alt" id="addm" type="button">+ আরেকজন সদস্য যোগ করুন</button>
-      <div id="mc" style="text-align:center;font-size:13px;margin-top:6px"></div>
-      <label for="infants">২ বছরের কম বয়সী শিশুর সংখ্যা (কার্ড লাগবে না)</label>
-      <input id="infants" type="number" min="0" max="10" value="0">
-      <label for="comment">মন্তব্য / পরামর্শ</label>
-      <textarea id="comment" rows="3"></textarea>
-      <div class="err" id="err" role="alert"></div>
-      <button id="go" type="submit">রেজিস্ট্রেশন করুন</button>
-    </form>
-  </div>
-
-  <div id="findView" class="box hide">
-    <label for="key">আগে রেজিস্ট্রেশন করেছেন? কার্ড আবার বের করুন</label>
-    <input id="key" placeholder="মোবাইল নম্বর বা আইডি (GZ-1001)">
-    <button class="alt" id="find" type="button">কার্ড খুঁজুন</button>
-    <div class="err" id="err2" role="alert"></div>
-  </div>
-
-  <div id="cardView" class="hide">
-    <p class="sub" id="ctitle"></p>
-    <div id="cards"></div>
-    <button id="dlall" type="button">সব কার্ড ডাউনলোড করুন</button>
-    <button class="alt" id="back" type="button">নতুন রেজিস্ট্রেশন</button>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script>
-const SUPABASE_URL = 'https://etpmalbkuexfqazfzain.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_iZ7x9xZHXvll_aoV6Ag6BA_AgEGRzrn';
-const SB = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const $ = id => document.getElementById(id);
-const en = s => (s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\s+/g, '');
-const bn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-let last = [];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const MAX = 10;
-const opt = a => a.map(x => `<option>${x}</option>`).join('');
-const REL = ['স্বামী/স্ত্রী', 'ছেলে', 'মেয়ে', 'বাবা', 'মা', 'ভাই', 'বোন', 'দাদা/দাদি', 'নানা/নানি', 'অন্যান্য'];
-const MAR = ['অবিবাহিত', 'বিবাহিত', 'বিধবা/বিপত্নীক', 'তালাকপ্রাপ্ত'];
-const INT = ['গান', 'আবৃত্তি', 'নাটক', 'খেলাধুলা', 'কুইজ', 'বিতর্ক', 'অন্যান্য'];
-const AV = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#1d1708"/><circle cx="5" cy="3.8" r="1.8" fill="#b8860b"/><path d="M1.5 9.5a3.5 3.5 0 0 1 7 0z" fill="#b8860b"/></svg>');
-
-function memHTML(i) {
-  const rel = i === 0 ? '<option>নিজে</option>' : '<option value="">বাছাই করুন</option>' + opt(REL);
-  return `<div class="mem"><h3><span class="mt"></span><button type="button" class="rm">মুছুন</button></h3>
+      function memHTML(i) {
+        const rel =
+          i === 0
+            ? "<option>নিজে</option>"
+            : '<option value="">বাছাই করুন</option>' + opt(REL);
+        return `<div class="mem"><h3><span class="mt"></span><button type="button" class="rm">মুছুন</button></h3>
   <label>পূর্ণ নাম *<input class="m-name"></label>
   <label>বাবার নাম *<input class="m-father"></label>
   <div class="row"><label>বয়স *<input class="m-age" type="number" min="2" max="110"></label>
-  <label>লিঙ্গ *<select class="m-gender"><option value="">বাছাই করুন</option>${opt(['ছেলে', 'মেয়ে', 'অন্যান্য'])}</select></label></div>
+  <label>লিঙ্গ *<select class="m-gender"><option value="">বাছাই করুন</option>${opt(["ছেলে", "মেয়ে", "অন্যান্য"])}</select></label></div>
   <label>বৈবাহিক অবস্থা *<select class="m-marital"><option value="">বাছাই করুন</option>${opt(MAR)}</select></label>
   <label>প্রতিনিধির সাথে সম্পর্ক *<select class="m-rel">${rel}</select></label>
-  <label>শিক্ষাপ্রতিষ্ঠান / পেশা *<input class="m-inst"></label>
-  <div class="row"><label>অংশগ্রহণের ধরন<select class="m-role">${opt(['অংশগ্রহণকারী', 'দর্শক', 'স্বেচ্ছাসেবক'])}</select></label>
-  <label>টি-শার্ট সাইজ<select class="m-tshirt"><option value="">লাগবে না</option>${opt(['S', 'M', 'L', 'XL', 'XXL'])}</select></label></div>
-  <div class="chips"><div class="lb">আগ্রহের বিষয়</div>${INT.map(x => `<label><input type="checkbox" value="${x}"> ${x}</label>`).join('')}</div>
+  <label>পেশা *<input class="m-inst"></label>
+  <div class="row"><label>অংশগ্রহণের ধরন<select class="m-role">${opt(["অংশগ্রহণকারী", "দর্শক", "স্বেচ্ছাসেবক"])}</select></label>
+  <label>টি-শার্ট সাইজ/ শাল<select class="m-tshirt"><option value="">লাগবে না</option>${opt(["S", "M", "L", "XL", "XXL"])}</select></label></div>
+  <div class="chips"><div class="lb">আগ্রহের বিষয়</div>${INT.map((x) => `<label><input type="checkbox" value="${x}"> ${x}</label>`).join("")}</div>
   <label>ছবি (আইডি কার্ডে বসবে)<input class="m-photo" type="file" accept="image/*"></label></div>`;
-}
-function renum() {
-  const ms = [...document.querySelectorAll('.mem')];
-  ms.forEach((m, i) => {
-    m.querySelector('.mt').textContent = i === 0 ? 'সদস্য ১ (আপনি)' : 'সদস্য ' + bn(i + 1);
-    m.querySelector('.rm').classList.toggle('hide', i === 0);
-  });
-  $('addm').disabled = ms.length >= MAX;
-  $('mc').textContent = 'মোট সদস্য: ' + bn(ms.length) + ' / ' + bn(MAX);
-}
-function addMember() {
-  const n = document.querySelectorAll('.mem').length;
-  if (n >= MAX) return;
-  $('members').insertAdjacentHTML('beforeend', memHTML(n));
-  renum();
-}
-$('addm').onclick = () => { addMember(); const ms = document.querySelectorAll('.mem'); ms[ms.length - 1].scrollIntoView({ block: 'center' }); };
-$('members').addEventListener('click', e => {
-  if (e.target.classList.contains('rm')) { e.target.closest('.mem').remove(); renum(); }
-});
-$('members').addEventListener('change', e => {
-  if (!e.target.classList.contains('m-photo')) return;
-  const m = e.target.closest('.mem'); m._blob = null;
-  const f = e.target.files[0]; if (!f) return;
-  const img = new Image();
-  img.onload = () => {
-    const k = Math.min(img.width, img.height), c = document.createElement('canvas');
-    c.width = c.height = 400;
-    c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, 400, 400);
-    c.toBlob(b => m._blob = b, 'image/jpeg', .85);
-  };
-  img.src = URL.createObjectURL(f);
-});
-addMember();
+      }
+      function renum() {
+        const ms = [...document.querySelectorAll(".mem")];
+        ms.forEach((m, i) => {
+          m.querySelector(".mt").textContent =
+            i === 0 ? "সদস্য ১ (আপনি)" : "সদস্য " + bn(i + 1);
+          m.querySelector(".rm").classList.toggle("hide", i === 0);
+        });
+        $("addm").disabled = ms.length >= MAX;
+        $("mc").textContent = "মোট সদস্য: " + bn(ms.length) + " / " + bn(MAX);
+      }
+      function addMember() {
+        const n = document.querySelectorAll(".mem").length;
+        if (n >= MAX) return;
+        $("members").insertAdjacentHTML("beforeend", memHTML(n));
+        renum();
+      }
+      $("addm").onclick = () => {
+        addMember();
+        const ms = document.querySelectorAll(".mem");
+        ms[ms.length - 1].scrollIntoView({ block: "center" });
+      };
+      $("members").addEventListener("click", (e) => {
+        if (e.target.classList.contains("rm")) {
+          e.target.closest(".mem").remove();
+          renum();
+        }
+      });
+      $("members").addEventListener("change", (e) => {
+        if (!e.target.classList.contains("m-photo")) return;
+        const m = e.target.closest(".mem");
+        m._blob = null;
+        const f = e.target.files[0];
+        if (!f) return;
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(img.width, img.height),
+            c = document.createElement("canvas");
+          c.width = c.height = 400;
+          c.getContext("2d").drawImage(
+            img,
+            (img.width - k) / 2,
+            (img.height - k) / 2,
+            k,
+            k,
+            0,
+            0,
+            400,
+            400,
+          );
+          c.toBlob((b) => (m._blob = b), "image/jpeg", 0.85);
+        };
+        img.src = URL.createObjectURL(f);
+      });
+      addMember();
 
-$('f').onsubmit = async e => {
-  e.preventDefault();
-  const er = $('err'); er.textContent = '';
-  const mobile = en($('mobile').value);
-  if (!$('family_head').value.trim()) return er.textContent = 'বাড়ির প্রধানের নাম / শাখা লিখুন।';
-  if (!/^01\d{9}$/.test(mobile)) return er.textContent = 'মোবাইল নম্বর ১১ ডিজিটের হতে হবে (01XXXXXXXXX)।';
-  const ms = [...document.querySelectorAll('.mem')], members = [];
-  for (const [k, m] of ms.entries()) {
-    const g = c => m.querySelector('.m-' + c).value.trim();
-    const o = { full_name: g('name'), father_name: g('father'), age: g('age'), gender: g('gender'), marital_status: g('marital'), relation: g('rel'), institution: g('inst'), role: g('role'), tshirt: g('tshirt'), interests: [...m.querySelectorAll('.chips input:checked')].map(i => i.value) };
-    if (['full_name', 'father_name', 'age', 'gender', 'marital_status', 'relation', 'institution'].some(x => !o[x])) return er.textContent = 'সদস্য ' + bn(k + 1) + ': * চিহ্নিত সব ঘর পূরণ করুন।';
-    if (+o.age < 2) return er.textContent = 'সদস্য ' + bn(k + 1) + ': ২ বছরের কম বয়সীদের কার্ড লাগবে না। নিচের শিশুর সংখ্যার ঘরে লিখুন।';
-    members.push(o);
-  }
-  $('go').disabled = true; $('go').textContent = 'অপেক্ষা করুন...';
-  try {
-    for (const [k, m] of ms.entries()) {
-      if (!m._blob) continue;
-      const path = Date.now() + '-' + mobile + '-' + k + '.jpg';
-      const up = await SB.storage.from('photos').upload(path, m._blob, { contentType: 'image/jpeg' });
-      if (up.error) throw up.error;
-      members[k].photo_url = SB.storage.from('photos').getPublicUrl(path).data.publicUrl;
-    }
-    const p = { mobile, family_head: $('family_head').value.trim(), infants: $('infants').value || 0, comment: $('comment').value.trim(), members };
-    const { data, error } = await SB.rpc('register_family', { p });
-    if (error) throw error;
-    showCards(data);
-  } catch (x) {
-    er.textContent = /[অ-হ]/.test(x.message || '') ? x.message : 'রেজিস্ট্রেশন হয়নি: ' + (x.message || 'আবার চেষ্টা করুন');
-  }
-  $('go').disabled = false; $('go').textContent = 'রেজিস্ট্রেশন করুন';
-};
+      $("f").onsubmit = async (e) => {
+        e.preventDefault();
+        const er = $("err");
+        er.textContent = "";
+        const mobile = en($("mobile").value);
+        if (!$("family_head").value.trim())
+          return (er.textContent = "বাড়ির প্রধানের নাম / শাখা লিখুন।");
+        if (!/^01\d{9}$/.test(mobile))
+          return (er.textContent =
+            "মোবাইল নম্বর ১১ ডিজিটের হতে হবে (01XXXXXXXXX)।");
+        const ms = [...document.querySelectorAll(".mem")],
+          members = [];
+        for (const [k, m] of ms.entries()) {
+          const g = (c) => m.querySelector(".m-" + c).value.trim();
+          const o = {
+            full_name: g("name"),
+            father_name: g("father"),
+            age: g("age"),
+            gender: g("gender"),
+            marital_status: g("marital"),
+            relation: g("rel"),
+            institution: g("inst"),
+            role: g("role"),
+            tshirt: g("tshirt"),
+            interests: [...m.querySelectorAll(".chips input:checked")].map(
+              (i) => i.value,
+            ),
+          };
+          if (
+            [
+              "full_name",
+              "father_name",
+              "age",
+              "gender",
+              "marital_status",
+              "relation",
+              "institution",
+            ].some((x) => !o[x])
+          )
+            return (er.textContent =
+              "সদস্য " + bn(k + 1) + ": * চিহ্নিত সব ঘর পূরণ করুন।");
+          if (+o.age < 2)
+            return (er.textContent =
+              "সদস্য " +
+              bn(k + 1) +
+              ": ২ বছরের কম বয়সীদের কার্ড লাগবে না। নিচের শিশুর সংখ্যার ঘরে লিখুন।");
+          members.push(o);
+        }
+        $("go").disabled = true;
+        $("go").textContent = "অপেক্ষা করুন...";
+        try {
+          for (const [k, m] of ms.entries()) {
+            if (!m._blob) continue;
+            const path = Date.now() + "-" + mobile + "-" + k + ".jpg";
+            const up = await SB.storage
+              .from("photos")
+              .upload(path, m._blob, { contentType: "image/jpeg" });
+            if (up.error) throw up.error;
+            members[k].photo_url = SB.storage
+              .from("photos")
+              .getPublicUrl(path).data.publicUrl;
+          }
+          const p = {
+            mobile,
+            family_head: $("family_head").value.trim(),
+            infants: $("infants").value || 0,
+            comment: $("comment").value.trim(),
+            members,
+          };
+          const { data, error } = await SB.rpc("register_family", { p });
+          if (error) throw error;
+          showCards(data);
+        } catch (x) {
+          er.textContent = /[অ-হ]/.test(x.message || "")
+            ? x.message
+            : "রেজিস্ট্রেশন হয়নি: " + (x.message || "আবার চেষ্টা করুন");
+        }
+        $("go").disabled = false;
+        $("go").textContent = "রেজিস্ট্রেশন করুন";
+      };
 
-$('find').onclick = async () => {
-  $('err2').textContent = '';
-  const k = en($('key').value);
-  if (!k) return $('err2').textContent = 'মোবাইল নম্বর বা আইডি লিখুন।';
-  const { data, error } = await SB.rpc('get_card', { p_key: k });
-  if (error) return $('err2').textContent = 'সমস্যা হয়েছে, আবার চেষ্টা করুন।';
-  if (!data.length) return $('err2').textContent = 'এই তথ্যে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।';
-  showCards(data);
-};
+      $("find").onclick = async () => {
+        $("err2").textContent = "";
+        const k = en($("key").value);
+        if (!k) return ($("err2").textContent = "মোবাইল নম্বর বা আইডি লিখুন।");
+        const { data, error } = await SB.rpc("get_card", { p_key: k });
+        if (error)
+          return ($("err2").textContent = "সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+        if (!data.length)
+          return ($("err2").textContent =
+            "এই তথ্যে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।");
+        showCards(data);
+      };
 
-function fit() {
-  const s = Math.min(1, (innerWidth - 32) / 560);
-  document.querySelectorAll('.cw').forEach(w => {
-    w.firstElementChild.style.transform = 'scale(' + s + ')';
-    w.style.width = 560 * s + 'px'; w.style.height = 350 * s + 'px';
-  });
-}
-addEventListener('resize', fit);
+      function fit() {
+        const s = Math.min(1, (innerWidth - 32) / 560);
+        document.querySelectorAll(".cw").forEach((w) => {
+          w.firstElementChild.style.transform = "scale(" + s + ")";
+          w.style.width = 560 * s + "px";
+          w.style.height = 350 * s + "px";
+        });
+      }
+      addEventListener("resize", fit);
 
-function cardHTML(r) {
-  return `<div class="card"><div class="fr">
+      function cardHTML(r) {
+        return `<div class="card"><div class="fr">
   <div class="hd"><div class="lg"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4 6 15l26 11 26-11z" fill="#f5c542"/><path d="M16 22v9c0 4 7 7 16 7s16-3 16-7v-9l-16 7z" fill="#b8860b"/><path d="M8 44q12-6 24 0 12-6 24 0v8q-12-6-24 0-12-6-24 0z" fill="#f5c542"/></svg></div>
   <div class="ht"><div class="h">জেন-জি উৎসব</div><div class="d"><span class="pb">পর্ব-০১</span><span class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>৩১-১২-২০২৬</span></div></div><div class="rb">${esc(r.role)}</div></div>
   <div class="pl">স্থান: অলুয়া (সরকার বাড়ি), ব্রাহ্মণপাড়া, কুমিল্লা</div>
   <div class="b"><div class="ph"><img class="cp" alt="ছবি" crossorigin="anonymous" src="${r.photo_url ? esc(r.photo_url) : AV}"></div>
-  <div class="i"><div class="idn">আইডি নংঃ ${bn(r.reg_no)}</div><div class="cn">${esc(r.full_name)}</div><div>পিতা: ${esc(r.father_name || '')}</div><div>পরিবার: ${esc(r.family_head || '')}</div><div>মোবাইল: ${bn(r.mobile)}</div></div>
+  <div class="i"><div class="idn">আইডি নংঃ ${bn(r.reg_no)}</div><div class="cn">${esc(r.full_name)}</div><div>পিতা: ${esc(r.father_name || "")}</div><div>পরিবার: ${esc(r.family_head || "")}</div><div>মোবাইল: ${bn(r.mobile)}</div></div>
   <div class="qw"><div class="qr"></div>স্ক্যান করুন</div></div>
   <div class="f"><span class="og">আয়োজনেঃ সরকার Gen-Z, অলুয়া</span><span class="mo">শিক্ষা · শান্তি · সংস্কৃতি</span></div></div></div>`;
-}
-function showCards(rows) {
-  last = rows;
-  $('ctitle').textContent = bn(rows.length) + ' জনের ডিজিটাল আইডি কার্ড';
-  $('cards').innerHTML = rows.map((r, i) => `<div class="cw">${cardHTML(r)}</div><button class="alt dl1" type="button" data-i="${i}">${esc(r.full_name)}-এর কার্ড ডাউনলোড</button>`).join('');
-  document.querySelectorAll('.card').forEach((c, i) => new QRCode(c.querySelector('.qr'), { text: rows[i].reg_no, width: 90, height: 90, colorDark: '#000', colorLight: '#fff' }));
-  $('dlall').classList.toggle('hide', rows.length < 2);
-  ['hero', 'guide', 'formView', 'findView'].forEach(id => $(id).classList.add('hide'));
-  $('cardView').classList.remove('hide');
-  fit(); scrollTo(0, 0);
-}
-async function snap(i) {
-  const c = await html2canvas(document.querySelectorAll('.card')[i], { scale: 2, useCORS: true, backgroundColor: null, onclone: d => {
-    d.querySelectorAll('.card').forEach(x => x.style.transform = 'none');
-    d.querySelectorAll('.cw').forEach(w => { w.style.width = 'auto'; w.style.height = 'auto'; w.style.overflow = 'visible'; });
-  } });
-  const a = document.createElement('a');
-  a.download = 'GenZ-Utsob-' + last[i].reg_no + '.png'; a.href = c.toDataURL('image/png'); a.click();
-}
-$('cards').addEventListener('click', async e => {
-  const b = e.target.closest('.dl1'); if (!b) return;
-  b.disabled = true; await snap(+b.dataset.i); b.disabled = false;
-});
-$('dlall').onclick = async () => {
-  $('dlall').disabled = true;
-  for (let i = 0; i < last.length; i++) { await snap(i); await new Promise(r => setTimeout(r, 500)); }
-  $('dlall').disabled = false;
-};
+      }
+      function showCards(rows) {
+        last = rows;
+        $("ctitle").textContent = bn(rows.length) + " জনের ডিজিটাল আইডি কার্ড";
+        $("cards").innerHTML = rows
+          .map(
+            (r, i) =>
+              `<div class="cw">${cardHTML(r)}</div><button class="alt dl1" type="button" data-i="${i}">${esc(r.full_name)}-এর কার্ড ডাউনলোড</button>`,
+          )
+          .join("");
+        document.querySelectorAll(".card").forEach(
+          (c, i) =>
+            new QRCode(c.querySelector(".qr"), {
+              text: rows[i].reg_no,
+              width: 90,
+              height: 90,
+              colorDark: "#000",
+              colorLight: "#fff",
+            }),
+        );
+        $("dlall").classList.toggle("hide", rows.length < 2);
+        ["hero", "guide", "formView", "findView"].forEach((id) =>
+          $(id).classList.add("hide"),
+        );
+        $("cardView").classList.remove("hide");
+        fit();
+        scrollTo(0, 0);
+      }
+      async function snap(i) {
+        const c = await html2canvas(document.querySelectorAll(".card")[i], {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: null,
+          onclone: (d) => {
+            d.querySelectorAll(".card").forEach(
+              (x) => (x.style.transform = "none"),
+            );
+            d.querySelectorAll(".cw").forEach((w) => {
+              w.style.width = "auto";
+              w.style.height = "auto";
+              w.style.overflow = "visible";
+            });
+          },
+        });
+        const a = document.createElement("a");
+        a.download = "GenZ-Utsob-" + last[i].reg_no + ".png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+      }
+      $("cards").addEventListener("click", async (e) => {
+        const b = e.target.closest(".dl1");
+        if (!b) return;
+        b.disabled = true;
+        await snap(+b.dataset.i);
+        b.disabled = false;
+      });
+      $("dlall").onclick = async () => {
+        $("dlall").disabled = true;
+        for (let i = 0; i < last.length; i++) {
+          await snap(i);
+          await new Promise((r) => setTimeout(r, 500));
+        }
+        $("dlall").disabled = false;
+      };
 
-const DEADLINE = new Date('2026-12-14T23:59:59+06:00');
-const p2 = n => bn(String(n).padStart(2, '0'));
-function tick() {
-  const ms = DEADLINE - Date.now();
-  if (ms <= 0) {
-    $('cdt').classList.add('hide');
-    $('cdx').textContent = 'রেজিস্ট্রেশনের সময় শেষ হয়েছে।';
-    $('f').classList.add('hide');
-    $('cta').classList.add('hide');
-    $('live').classList.add('closed'); $('livet').textContent = 'রেজিস্ট্রেশন সমাপ্ত';
-    return clearInterval(tm);
-  }
-  const s = Math.floor(ms / 1000);
-  $('cd_d').textContent = p2(Math.floor(s / 86400));
-  $('cd_h').textContent = p2(Math.floor(s % 86400 / 3600));
-  $('cd_m').textContent = p2(Math.floor(s % 3600 / 60));
-  $('cd_s').textContent = p2(s % 60);
-}
-const tm = setInterval(tick, 1000); tick();
+      const DEADLINE = new Date("2026-12-14T23:59:59+06:00");
+      const p2 = (n) => bn(String(n).padStart(2, "0"));
+      function tick() {
+        const ms = DEADLINE - Date.now();
+        if (ms <= 0) {
+          $("cdt").classList.add("hide");
+          $("cdx").textContent = "রেজিস্ট্রেশনের সময় শেষ হয়েছে।";
+          $("f").classList.add("hide");
+          $("cta").classList.add("hide");
+          $("live").classList.add("closed");
+          $("livet").textContent = "রেজিস্ট্রেশন সমাপ্ত";
+          return clearInterval(tm);
+        }
+        const s = Math.floor(ms / 1000);
+        $("cd_d").textContent = p2(Math.floor(s / 86400));
+        $("cd_h").textContent = p2(Math.floor((s % 86400) / 3600));
+        $("cd_m").textContent = p2(Math.floor((s % 3600) / 60));
+        $("cd_s").textContent = p2(s % 60);
+      }
+      const tm = setInterval(tick, 1000);
+      tick();
 
-function openForm(view, target, focusId) {
-  view.classList.remove('hide');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  setTimeout(() => $(focusId).focus({ preventScroll: true }), reduce ? 0 : 500);
-}
-$('cta').onclick = () => openForm($('guide'), $('guide'), 'gok');
-$('gok').onchange = () => $('gnext').disabled = !$('gok').checked;
-$('gnext').onclick = () => { $('guide').classList.add('hide'); openForm($('formView'), $('formView'), 'full_name'); };
-$('lk').onclick = e => { e.preventDefault(); openForm($('findView'), $('key'), 'key'); };
-$('back').onclick = () => { $('f').reset(); $('members').innerHTML = ''; addMember(); ['cardView', 'findView'].forEach(id => $(id).classList.add('hide')); $('hero').classList.remove('hide'); $('formView').classList.remove('hide'); scrollTo(0, 0); };
-</script>
-</body>
+      function openForm(view, target, focusId) {
+        view.classList.remove("hide");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({
+          behavior: reduce ? "auto" : "smooth",
+          block: "start",
+        });
+        setTimeout(
+          () => $(focusId).focus({ preventScroll: true }),
+          reduce ? 0 : 500,
+        );
+      }
+      $("cta").onclick = () => openForm($("guide"), $("guide"), "gok");
+      $("gok").onchange = () => ($("gnext").disabled = !$("gok").checked);
+      $("gnext").onclick = () => {
+        $("guide").classList.add("hide");
+        openForm($("formView"), $("formView"), "full_name");
+      };
+      $("lk").onclick = (e) => {
+        e.preventDefault();
+        openForm($("findView"), $("key"), "key");
+      };
+      $("back").onclick = () => {
+        $("f").reset();
+        $("members").innerHTML = "";
+        addMember();
+        ["cardView", "findView"].forEach((id) => $(id).classList.add("hide"));
+        $("hero").classList.remove("hide");
+        $("formView").classList.remove("hide");
+        scrollTo(0, 0);
+      };
+    </script>
+  </body>
 </html>
