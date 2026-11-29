@@ -43,6 +43,8 @@ th{color:var(--g)}
     <div class="box st">
       <span>মোট: <b id="s1">০</b></span>
       <span>উপস্থিত: <b id="s2">০</b></span>
+      <span>পরিবার: <b id="s3">০</b></span>
+      <span>শিশু (২-এর কম): <b id="s4">০</b></span>
       <span style="margin-left:auto"><button class="alt" id="out">লগআউট</button></span>
     </div>
     <div class="box">
@@ -62,7 +64,7 @@ th{color:var(--g)}
       </div>
       <div class="tw" style="margin-top:10px">
         <table>
-          <thead><tr><th>আইডি</th><th>নাম</th><th>মোবাইল</th><th>ধরন</th><th>প্রতিষ্ঠান</th><th>উপস্থিতি</th></tr></thead>
+          <thead><tr><th>আইডি</th><th>নাম</th><th>সম্পর্ক</th><th>পরিবার</th><th>মোবাইল</th><th>উপস্থিতি</th></tr></thead>
           <tbody id="tb"></tbody>
         </table>
       </div>
@@ -103,10 +105,12 @@ async function load() {
 }
 function draw() {
   const q = $('q').value.trim().toLowerCase();
-  const list = rows.filter(r => !q || [r.full_name, r.mobile, r.reg_no].some(v => (v || '').toLowerCase().includes(q)));
+  const list = rows.filter(r => !q || [r.full_name, r.mobile, r.reg_no, r.family_head].some(v => (v || '').toLowerCase().includes(q)));
   $('s1').textContent = bn(rows.length);
   $('s2').textContent = bn(rows.filter(r => r.attended).length);
-  $('tb').innerHTML = list.map(r => `<tr><td>${esc(r.reg_no)}</td><td>${esc(r.full_name)}</td><td>${esc(r.mobile)}</td><td>${esc(r.role)}</td><td>${esc(r.institution)}</td><td>${r.attended ? '<span class="ok">উপস্থিত</span>' : `<button class="alt" data-r="${esc(r.reg_no)}">মার্ক করুন</button>`}</td></tr>`).join('')
+  $('s3').textContent = bn(new Set(rows.map(r => r.mobile)).size);
+  $('s4').textContent = bn(rows.reduce((a, r) => a + (r.infants || 0), 0));
+  $('tb').innerHTML = list.map(r => `<tr><td>${esc(r.reg_no)}</td><td>${esc(r.full_name)}</td><td>${esc(r.relation)}</td><td>${esc(r.family_head)}</td><td>${esc(r.mobile)}</td><td>${r.attended ? '<span class="ok">উপস্থিত</span>' : `<button class="alt" data-r="${esc(r.reg_no)}">মার্ক করুন</button>`}</td></tr>`).join('')
     || '<tr><td colspan="6">কোনো ফলাফল নেই।</td></tr>';
 }
 $('q').oninput = draw;
@@ -133,8 +137,8 @@ $('sc').onclick = async () => {
 };
 
 $('csv').onclick = () => {
-  const h = ['আইডি', 'নাম', 'বাবার নাম', 'মোবাইল', 'WhatsApp', 'বয়স', 'লিঙ্গ', 'ঠিকানা', 'প্রতিষ্ঠান/পেশা', 'ধরন', 'আগ্রহ', 'টি-শার্ট', 'রেফারেন্স', 'মন্তব্য', 'উপস্থিত', 'সময়'];
-  const k = ['reg_no', 'full_name', 'father_name', 'mobile', 'whatsapp', 'age', 'gender', 'address', 'institution', 'role', 'interests', 'tshirt', 'referral', 'comment', 'attended', 'created_at'];
+  const h = ['আইডি', 'নাম', 'বাবার নাম', 'বাড়ির প্রধান', 'সম্পর্ক', 'মোবাইল', 'বয়স', 'লিঙ্গ', 'বৈবাহিক অবস্থা', 'প্রতিষ্ঠান/পেশা', 'ধরন', 'আগ্রহ', 'টি-শার্ট', 'মন্তব্য', 'উপস্থিত', 'সময়', 'শিশু (২-এর কম)'];
+  const k = ['reg_no', 'full_name', 'father_name', 'family_head', 'relation', 'mobile', 'age', 'gender', 'marital_status', 'institution', 'role', 'interests', 'tshirt', 'comment', 'attended', 'created_at', 'infants'];
   const cell = v => '"' + (Array.isArray(v) ? v.join(', ') : v === true ? 'হ্যাঁ' : v === false ? 'না' : v ?? '').toString().replace(/"/g, '""') + '"';
   const csv = '\uFEFF' + [h.map(cell).join(','), ...rows.map(r => k.map(x => cell(r[x])).join(','))].join('\n');
   const a = document.createElement('a');

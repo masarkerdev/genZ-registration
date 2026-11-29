@@ -60,19 +60,36 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 .quote{display:inline-block;border:1px solid var(--g);border-radius:999px;padding:8px 18px;margin:12px 0 4px;font-size:15px;opacity:1}
 #cta{box-shadow:0 0 26px #f5c54255}
 #cta:hover{filter:brightness(1.08)}
+.place{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;margin:0 0 12px;line-height:1.4}
+.dl{font-size:14px}
+.dl b{display:block;width:max-content;max-width:100%;margin:6px auto 2px;padding:5px 16px;border-radius:8px;background:#8a1212;color:#fff;border:1px solid #ff6b6b;font-size:22px;animation:bk 1.2s steps(1) infinite}
+@keyframes bk{50%{background:#f5c542;color:#2a0505;border-color:#f5c542}}
+@media (prefers-reduced-motion:reduce){.dl b{animation:none}}
+#guide h2{color:var(--g);margin:0 0 8px;font-size:22px}
+.gl{padding-left:22px;line-height:1.85;margin:0 0 10px}
 @media (max-width:420px){.hero h1{font-size:44px}.quote{border-radius:16px}}
 hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
-#cw{overflow:hidden;margin:0 auto}
-#card{width:560px;height:350px;transform-origin:top left;position:relative;border-radius:18px;border:3px solid var(--g);background:radial-gradient(circle at 80% 10%,#3a2c08,#0a0804 60%);padding:18px 22px;color:var(--t)}
-#card .h{text-align:center;color:var(--g);font-size:26px;font-weight:700;line-height:1.1}
-#card .d{text-align:center;font-size:13px;opacity:.85;border-bottom:1px solid var(--g2);padding-bottom:8px}
-#card .b{display:flex;gap:16px;margin-top:14px;align-items:center}
-#cp{width:120px;height:120px;border-radius:12px;border:2px solid var(--g);object-fit:cover;background:#1d1708;flex:none}
-#card .i{flex:1;line-height:1.5;font-size:15px;min-width:0}
-#cn{font-size:24px;font-weight:700;color:var(--g);line-height:1.2}
-#qr{background:#fff;padding:5px;border-radius:6px;flex:none;width:100px;height:100px}
-#card .f{position:absolute;left:22px;right:22px;bottom:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--g2);padding-top:8px}
-#cr{font-size:22px;font-weight:700;color:var(--g);letter-spacing:1px}
+.cw{overflow:hidden;margin:0 auto 8px}
+.card{width:560px;height:350px;transform-origin:top left;position:relative;border-radius:18px;border:3px solid var(--g);background:radial-gradient(circle at 80% 10%,#3a2c08,#0a0804 60%);padding:18px 22px;color:var(--t)}
+.card .h{text-align:center;color:var(--g);font-size:26px;font-weight:700;line-height:1.1}
+.card .d{text-align:center;font-size:13px;opacity:.85;border-bottom:1px solid var(--g2);padding-bottom:8px}
+.card .b{display:flex;gap:16px;margin-top:14px;align-items:center}
+.cp{width:120px;height:120px;border-radius:12px;border:2px solid var(--g);object-fit:cover;background:#1d1708;flex:none}
+.card .i{flex:1;line-height:1.5;font-size:15px;min-width:0}
+.card .i div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .i .cn{font-size:24px;font-weight:700;color:var(--g);line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.qr{background:#fff;padding:5px;border-radius:6px;flex:none;width:100px;height:100px}
+.card .f{position:absolute;left:22px;right:22px;bottom:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--g2);padding-top:8px}
+.cr{font-size:22px;font-weight:700;color:var(--g);letter-spacing:1px}
+.mem{border:1px solid var(--g2);border-radius:12px;padding:6px 12px 14px;margin:14px 0;background:#0c0a06}
+.mem h3{color:var(--g);margin:6px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.mem .rm{width:auto;margin:0;padding:4px 12px;background:none;color:#ff8a8a;border:1px solid #7a3a3a;font-size:13px}
+.mem label{display:block;margin:10px 0 0;font-weight:600}
+.mem input,.mem select{margin-top:4px;font-weight:400}
+.mem .chips .lb{margin-top:10px;font-weight:600}
+.mem .chips label{display:inline-flex;font-weight:400;margin:6px 12px 0 0}
+.mem .chips input{width:auto;margin:0}
+.dl1{font-size:14px}
 </style>
 </head>
 <body>
@@ -84,10 +101,11 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
     <h1>জেন-জি উৎসব</h1>
     <div class="rib">পর্ব-০১</div>
     <div class="date"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>৩১-১২-২০২৬</span></div>
+    <div class="place"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>স্থান: অলুয়া (সরকার বাড়ি), ব্রাহ্মণপাড়া, কুমিল্লা</span></div>
     <div class="live" id="live"><span class="dot"></span><span id="livet">রেজিস্ট্রেশন চলছে</span></div>
     <p class="quote">সকলের স্বতঃস্ফূর্ত অংশগ্রহণ আমাদের একান্ত কাম্য।</p>
     <div id="cd">
-      <div>রেজিস্ট্রেশনের শেষ তারিখ: ১৪ ডিসেম্বর ২০২৬</div>
+      <div class="dl">রেজিস্ট্রেশনের শেষ তারিখ<b>১৪ ডিসেম্বর ২০২৬</b></div>
       <div class="tm" id="cdt" role="timer" aria-live="off">
         <div><b id="cd_d">০০</b>দিন</div>
         <div><b id="cd_h">০০</b>ঘণ্টা</div>
@@ -100,52 +118,41 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
     <a href="#key" id="lk" class="lk">আগে রেজিস্ট্রেশন করেছেন? কার্ড খুঁজুন</a>
   </section>
 
+  <div id="guide" class="box hide">
+    <h2>রেজিস্ট্রেশনের নির্দেশিকা</h2>
+    <ol class="gl">
+      <li>* চিহ্নিত সব ঘর অবশ্যই পূরণ করতে হবে।</li>
+      <li>নাম, বাবার নাম ও মোবাইল নম্বর সঠিক দিন। এগুলো আইডি কার্ডে ও যাচাইয়ে ব্যবহার হবে।</li>
+      <li>একটি মোবাইল নম্বর দিয়ে পরিবারের সর্বোচ্চ ১০ জনকে রেজিস্ট্রেশন করা যাবে। প্রত্যেক সদস্যের আলাদা আইডি কার্ড হবে।</li>
+      <li>২ বছরের কম বয়সী শিশুদের কার্ড লাগবে না, শুধু তাদের সংখ্যা লিখুন।</li>
+      <li>সম্ভব হলে প্রত্যেকের স্পষ্ট একটি ছবি দিন, ছবি আইডি কার্ডে বসবে।</li>
+      <li>রেজিস্ট্রেশন শেষে সবার ডিজিটাল আইডি কার্ড আসবে। কার্ডগুলো ডাউনলোড করে রাখুন। হারিয়ে ফেললে মোবাইল নম্বর বা আইডি দিয়ে আবার বের করা যাবে।</li>
+      <li>অনুষ্ঠানের দিন প্রত্যেকের কার্ডের QR কোড (মোবাইলে বা প্রিন্ট করে) দেখিয়ে প্রবেশ করতে হবে।</li>
+      <li>রেজিস্ট্রেশনের শেষ তারিখ ১৪ ডিসেম্বর ২০২৬। এরপর রেজিস্ট্রেশন করা যাবে না।</li>
+    </ol>
+    <label class="chk"><input type="checkbox" id="gok"> আমি নির্দেশিকা পড়েছি ও সম্মত আছি</label>
+    <button id="gnext" type="button" disabled>ফর্মে যান</button>
+  </div>
+
   <div id="formView" class="box hide">
     <form id="f" novalidate>
-      <label for="full_name">পূর্ণ নাম *</label>
-      <input id="full_name" required>
-      <label for="father_name">বাবার নাম *</label>
-      <input id="father_name" required>
-      <div class="row">
-        <div><label for="mobile">মোবাইল নম্বর *</label><input id="mobile" inputmode="numeric" placeholder="01XXXXXXXXX" required></div>
-        <div><label for="whatsapp">WhatsApp নম্বর</label><input id="whatsapp" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
-      </div>
-      <label class="chk"><input type="checkbox" id="same"> মোবাইল ও WhatsApp একই</label>
-      <div class="row">
-        <div><label for="age">বয়স *</label><input id="age" type="number" min="5" max="80" required></div>
-        <div><label for="gender">লিঙ্গ *</label>
-          <select id="gender" required><option value="">বাছাই করুন</option><option>ছেলে</option><option>মেয়ে</option><option>অন্যান্য</option></select></div>
-      </div>
-      <label for="address">ঠিকানা (গ্রাম/পাড়া, ইউনিয়ন/ওয়ার্ড) *</label>
-      <input id="address" required>
-      <label for="institution">শিক্ষাপ্রতিষ্ঠান / পেশা *</label>
-      <input id="institution" required>
-      <label for="photo">ছবি (আইডি কার্ডে বসবে)</label>
-      <input id="photo" type="file" accept="image/*">
-      <div class="row">
-        <div><label for="role">অংশগ্রহণের ধরন *</label>
-          <select id="role"><option>অংশগ্রহণকারী</option><option>দর্শক</option><option>স্বেচ্ছাসেবক</option></select></div>
-        <div><label for="tshirt">টি-শার্ট সাইজ</label>
-          <select id="tshirt"><option value="">লাগবে না</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
-      </div>
-      <label>আগ্রহের বিষয়</label>
-      <div class="chips" id="interests">
-        <label><input type="checkbox" value="গান"> গান</label>
-        <label><input type="checkbox" value="আবৃত্তি"> আবৃত্তি</label>
-        <label><input type="checkbox" value="নাটক"> নাটক</label>
-        <label><input type="checkbox" value="খেলাধুলা"> খেলাধুলা</label>
-        <label><input type="checkbox" value="কুইজ"> কুইজ</label>
-        <label><input type="checkbox" value="বিতর্ক"> বিতর্ক</label>
-        <label><input type="checkbox" value="অন্যান্য"> অন্যান্য</label>
-      </div>
-      <label for="referral">কার মাধ্যমে জানলেন?</label>
-      <input id="referral">
+      <label for="family_head">বাড়ির প্রধানের নাম / শাখা *</label>
+      <input id="family_head" required>
+      <label for="mobile">মোবাইল নম্বর * (পরিবারের সবার জন্য একটিই)</label>
+      <input id="mobile" inputmode="numeric" placeholder="01XXXXXXXXX" required>
+      <div id="members"></div>
+      <button class="alt" id="addm" type="button">+ আরেকজন সদস্য যোগ করুন</button>
+      <div id="mc" style="text-align:center;font-size:13px;margin-top:6px"></div>
+      <label for="infants">২ বছরের কম বয়সী শিশুর সংখ্যা (কার্ড লাগবে না)</label>
+      <input id="infants" type="number" min="0" max="10" value="0">
       <label for="comment">মন্তব্য / পরামর্শ</label>
       <textarea id="comment" rows="3"></textarea>
       <div class="err" id="err" role="alert"></div>
       <button id="go" type="submit">রেজিস্ট্রেশন করুন</button>
     </form>
-    <hr>
+  </div>
+
+  <div id="findView" class="box hide">
     <label for="key">আগে রেজিস্ট্রেশন করেছেন? কার্ড আবার বের করুন</label>
     <input id="key" placeholder="মোবাইল নম্বর বা আইডি (GZ-1001)">
     <button class="alt" id="find" type="button">কার্ড খুঁজুন</button>
@@ -153,26 +160,10 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
   </div>
 
   <div id="cardView" class="hide">
-    <p class="sub">রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার ডিজিটাল আইডি কার্ড:</p>
-    <div id="cw">
-      <div id="card">
-        <div class="h">জেন-জি উৎসব</div>
-        <div class="d">পর্ব-০১ · ৩১-১২-২০২৬</div>
-        <div class="b">
-          <img id="cp" alt="ছবি" crossorigin="anonymous">
-          <div class="i">
-            <div id="cn"></div>
-            <div id="cr2"></div>
-            <div id="cm"></div>
-            <div id="ci"></div>
-          </div>
-          <div id="qr"></div>
-        </div>
-        <div class="f"><span id="cr"></span><span style="font-size:12px;opacity:.8">শিক্ষা · শান্তি · সংস্কৃতি</span></div>
-      </div>
-    </div>
-    <button id="dl">কার্ড PNG ডাউনলোড করুন</button>
-    <button class="alt" id="back">নতুন রেজিস্ট্রেশন</button>
+    <p class="sub" id="ctitle"></p>
+    <div id="cards"></div>
+    <button id="dlall" type="button">সব কার্ড ডাউনলোড করুন</button>
+    <button class="alt" id="back" type="button">নতুন রেজিস্ট্রেশন</button>
   </div>
 </div>
 
@@ -186,53 +177,93 @@ const SB = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 const en = s => (s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\s+/g, '');
 const bn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-let photoBlob = null, last = null;
+let last = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MAX = 10;
+const opt = a => a.map(x => `<option>${x}</option>`).join('');
+const REL = ['স্বামী/স্ত্রী', 'ছেলে', 'মেয়ে', 'বাবা', 'মা', 'ভাই', 'বোন', 'দাদা/দাদি', 'নানা/নানি', 'অন্যান্য'];
+const MAR = ['অবিবাহিত', 'বিবাহিত', 'বিধবা/বিপত্নীক', 'তালাকপ্রাপ্ত'];
+const INT = ['গান', 'আবৃত্তি', 'নাটক', 'খেলাধুলা', 'কুইজ', 'বিতর্ক', 'অন্যান্য'];
+const AV = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#1d1708"/><circle cx="5" cy="3.8" r="1.8" fill="#b8860b"/><path d="M1.5 9.5a3.5 3.5 0 0 1 7 0z" fill="#b8860b"/></svg>');
 
-$('same').onchange = () => { $('whatsapp').value = $('same').checked ? $('mobile').value : ''; $('whatsapp').disabled = $('same').checked; };
-
-$('photo').onchange = e => {
-  const f = e.target.files[0]; photoBlob = null; if (!f) return;
+function memHTML(i) {
+  const rel = i === 0 ? '<option>নিজে</option>' : '<option value="">বাছাই করুন</option>' + opt(REL);
+  return `<div class="mem"><h3><span class="mt"></span><button type="button" class="rm">মুছুন</button></h3>
+  <label>পূর্ণ নাম *<input class="m-name"></label>
+  <label>বাবার নাম *<input class="m-father"></label>
+  <div class="row"><label>বয়স *<input class="m-age" type="number" min="2" max="110"></label>
+  <label>লিঙ্গ *<select class="m-gender"><option value="">বাছাই করুন</option>${opt(['ছেলে', 'মেয়ে', 'অন্যান্য'])}</select></label></div>
+  <label>বৈবাহিক অবস্থা *<select class="m-marital"><option value="">বাছাই করুন</option>${opt(MAR)}</select></label>
+  <label>প্রতিনিধির সাথে সম্পর্ক *<select class="m-rel">${rel}</select></label>
+  <label>শিক্ষাপ্রতিষ্ঠান / পেশা *<input class="m-inst"></label>
+  <div class="row"><label>অংশগ্রহণের ধরন<select class="m-role">${opt(['অংশগ্রহণকারী', 'দর্শক', 'স্বেচ্ছাসেবক'])}</select></label>
+  <label>টি-শার্ট সাইজ<select class="m-tshirt"><option value="">লাগবে না</option>${opt(['S', 'M', 'L', 'XL', 'XXL'])}</select></label></div>
+  <div class="chips"><div class="lb">আগ্রহের বিষয়</div>${INT.map(x => `<label><input type="checkbox" value="${x}"> ${x}</label>`).join('')}</div>
+  <label>ছবি (আইডি কার্ডে বসবে)<input class="m-photo" type="file" accept="image/*"></label></div>`;
+}
+function renum() {
+  const ms = [...document.querySelectorAll('.mem')];
+  ms.forEach((m, i) => {
+    m.querySelector('.mt').textContent = i === 0 ? 'সদস্য ১ (আপনি)' : 'সদস্য ' + bn(i + 1);
+    m.querySelector('.rm').classList.toggle('hide', i === 0);
+  });
+  $('addm').disabled = ms.length >= MAX;
+  $('mc').textContent = 'মোট সদস্য: ' + bn(ms.length) + ' / ' + bn(MAX);
+}
+function addMember() {
+  const n = document.querySelectorAll('.mem').length;
+  if (n >= MAX) return;
+  $('members').insertAdjacentHTML('beforeend', memHTML(n));
+  renum();
+}
+$('addm').onclick = () => { addMember(); const ms = document.querySelectorAll('.mem'); ms[ms.length - 1].scrollIntoView({ block: 'center' }); };
+$('members').addEventListener('click', e => {
+  if (e.target.classList.contains('rm')) { e.target.closest('.mem').remove(); renum(); }
+});
+$('members').addEventListener('change', e => {
+  if (!e.target.classList.contains('m-photo')) return;
+  const m = e.target.closest('.mem'); m._blob = null;
+  const f = e.target.files[0]; if (!f) return;
   const img = new Image();
   img.onload = () => {
-    const m = Math.min(img.width, img.height), c = document.createElement('canvas');
+    const k = Math.min(img.width, img.height), c = document.createElement('canvas');
     c.width = c.height = 400;
-    c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 400, 400);
-    c.toBlob(b => photoBlob = b, 'image/jpeg', .85);
+    c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, 400, 400);
+    c.toBlob(b => m._blob = b, 'image/jpeg', .85);
   };
   img.src = URL.createObjectURL(f);
-};
+});
+addMember();
 
 $('f').onsubmit = async e => {
-  e.preventDefault(); $('err').textContent = '';
+  e.preventDefault();
+  const er = $('err'); er.textContent = '';
   const mobile = en($('mobile').value);
-  const wa = $('same').checked ? mobile : en($('whatsapp').value);
-  const req = ['full_name', 'father_name', 'age', 'gender', 'address', 'institution'];
-  if (req.some(k => !$(k).value.trim())) return $('err').textContent = '* চিহ্নিত সব ঘর পূরণ করুন।';
-  if (!/^01\d{9}$/.test(mobile)) return $('err').textContent = 'মোবাইল নম্বর ১১ ডিজিটের হতে হবে (01XXXXXXXXX)।';
-  if (wa && !/^01\d{9}$/.test(wa)) return $('err').textContent = 'WhatsApp নম্বর সঠিক নয়।';
+  if (!$('family_head').value.trim()) return er.textContent = 'বাড়ির প্রধানের নাম / শাখা লিখুন।';
+  if (!/^01\d{9}$/.test(mobile)) return er.textContent = 'মোবাইল নম্বর ১১ ডিজিটের হতে হবে (01XXXXXXXXX)।';
+  const ms = [...document.querySelectorAll('.mem')], members = [];
+  for (const [k, m] of ms.entries()) {
+    const g = c => m.querySelector('.m-' + c).value.trim();
+    const o = { full_name: g('name'), father_name: g('father'), age: g('age'), gender: g('gender'), marital_status: g('marital'), relation: g('rel'), institution: g('inst'), role: g('role'), tshirt: g('tshirt'), interests: [...m.querySelectorAll('.chips input:checked')].map(i => i.value) };
+    if (['full_name', 'father_name', 'age', 'gender', 'marital_status', 'relation', 'institution'].some(x => !o[x])) return er.textContent = 'সদস্য ' + bn(k + 1) + ': * চিহ্নিত সব ঘর পূরণ করুন।';
+    if (+o.age < 2) return er.textContent = 'সদস্য ' + bn(k + 1) + ': ২ বছরের কম বয়সীদের কার্ড লাগবে না। নিচের শিশুর সংখ্যার ঘরে লিখুন।';
+    members.push(o);
+  }
   $('go').disabled = true; $('go').textContent = 'অপেক্ষা করুন...';
   try {
-    let photo_url = null;
-    if (photoBlob) {
-      const path = Date.now() + '-' + mobile + '.jpg';
-      const up = await SB.storage.from('photos').upload(path, photoBlob, { contentType: 'image/jpeg' });
+    for (const [k, m] of ms.entries()) {
+      if (!m._blob) continue;
+      const path = Date.now() + '-' + mobile + '-' + k + '.jpg';
+      const up = await SB.storage.from('photos').upload(path, m._blob, { contentType: 'image/jpeg' });
       if (up.error) throw up.error;
-      photo_url = SB.storage.from('photos').getPublicUrl(path).data.publicUrl;
+      members[k].photo_url = SB.storage.from('photos').getPublicUrl(path).data.publicUrl;
     }
-    const p = {
-      full_name: $('full_name').value.trim(), father_name: $('father_name').value.trim(), mobile, whatsapp: wa, age: $('age').value,
-      gender: $('gender').value, address: $('address').value.trim(), institution: $('institution').value.trim(),
-      photo_url, role: $('role').value, tshirt: $('tshirt').value,
-      interests: [...document.querySelectorAll('#interests input:checked')].map(i => i.value),
-      referral: $('referral').value.trim(), comment: $('comment').value.trim()
-    };
-    const { data, error } = await SB.rpc('register', { p });
+    const p = { mobile, family_head: $('family_head').value.trim(), infants: $('infants').value || 0, comment: $('comment').value.trim(), members };
+    const { data, error } = await SB.rpc('register_family', { p });
     if (error) throw error;
-    showCard(data);
+    showCards(data);
   } catch (x) {
-    $('err').textContent = x.code === '23505'
-      ? 'এই মোবাইল নম্বর দিয়ে আগেই রেজিস্ট্রেশন হয়েছে। নিচে "কার্ড খুঁজুন" ব্যবহার করুন।'
-      : 'রেজিস্ট্রেশন হয়নি: ' + (x.message || 'আবার চেষ্টা করুন');
+    er.textContent = /[অ-হ]/.test(x.message || '') ? x.message : 'রেজিস্ট্রেশন হয়নি: ' + (x.message || 'আবার চেষ্টা করুন');
   }
   $('go').disabled = false; $('go').textContent = 'রেজিস্ট্রেশন করুন';
 };
@@ -244,37 +275,52 @@ $('find').onclick = async () => {
   const { data, error } = await SB.rpc('get_card', { p_key: k });
   if (error) return $('err2').textContent = 'সমস্যা হয়েছে, আবার চেষ্টা করুন।';
   if (!data.length) return $('err2').textContent = 'এই তথ্যে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।';
-  showCard(data[0]);
+  showCards(data);
 };
 
 function fit() {
   const s = Math.min(1, (innerWidth - 32) / 560);
-  $('card').style.transform = 'scale(' + s + ')';
-  $('cw').style.width = 560 * s + 'px'; $('cw').style.height = 350 * s + 'px';
+  document.querySelectorAll('.cw').forEach(w => {
+    w.firstElementChild.style.transform = 'scale(' + s + ')';
+    w.style.width = 560 * s + 'px'; w.style.height = 350 * s + 'px';
+  });
 }
 addEventListener('resize', fit);
 
-function showCard(r) {
-  last = r;
-  $('cn').textContent = r.full_name;
-  $('cr2').textContent = r.role;
-  $('cm').textContent = 'মোবাইল: ' + bn(r.mobile);
-  $('ci').textContent = r.institution;
-  $('cr').textContent = bn(r.reg_no);
-  $('cp').src = r.photo_url || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#1d1708"/><circle cx="5" cy="3.8" r="1.8" fill="#b8860b"/><path d="M1.5 9.5a3.5 3.5 0 0 1 7 0z" fill="#b8860b"/></svg>');
-  $('qr').innerHTML = '';
-  new QRCode($('qr'), { text: r.reg_no, width: 90, height: 90, colorDark: '#000', colorLight: '#fff' });
-  $('hero').classList.add('hide'); $('formView').classList.add('hide'); $('cardView').classList.remove('hide');
+function cardHTML(r) {
+  return `<div class="card"><div class="h">জেন-জি উৎসব</div><div class="d">পর্ব-০১ · ৩১-১২-২০২৬</div>
+  <div class="b"><img class="cp" alt="ছবি" crossorigin="anonymous" src="${r.photo_url ? esc(r.photo_url) : AV}">
+  <div class="i"><div class="cn">${esc(r.full_name)}</div><div>${esc(r.role)}</div><div>পরিবার: ${esc(r.family_head || '')}</div><div>মোবাইল: ${bn(r.mobile)}</div></div><div class="qr"></div></div>
+  <div class="f"><span class="cr">${bn(r.reg_no)}</span><span style="font-size:12px;opacity:.8">শিক্ষা · শান্তি · সংস্কৃতি</span></div></div>`;
+}
+function showCards(rows) {
+  last = rows;
+  $('ctitle').textContent = bn(rows.length) + ' জনের ডিজিটাল আইডি কার্ড';
+  $('cards').innerHTML = rows.map((r, i) => `<div class="cw">${cardHTML(r)}</div><button class="alt dl1" type="button" data-i="${i}">${esc(r.full_name)}-এর কার্ড ডাউনলোড</button>`).join('');
+  document.querySelectorAll('.card').forEach((c, i) => new QRCode(c.querySelector('.qr'), { text: rows[i].reg_no, width: 90, height: 90, colorDark: '#000', colorLight: '#fff' }));
+  $('dlall').classList.toggle('hide', rows.length < 2);
+  ['hero', 'guide', 'formView', 'findView'].forEach(id => $(id).classList.add('hide'));
+  $('cardView').classList.remove('hide');
   fit(); scrollTo(0, 0);
 }
-
-$('dl').onclick = async () => {
-  $('dl').disabled = true;
-  const c = await html2canvas($('card'), { scale: 2, useCORS: true, backgroundColor: null, onclone: d => d.getElementById('card').style.transform = 'none' });
+async function snap(i) {
+  const c = await html2canvas(document.querySelectorAll('.card')[i], { scale: 2, useCORS: true, backgroundColor: null, onclone: d => {
+    d.querySelectorAll('.card').forEach(x => x.style.transform = 'none');
+    d.querySelectorAll('.cw').forEach(w => { w.style.width = 'auto'; w.style.height = 'auto'; w.style.overflow = 'visible'; });
+  } });
   const a = document.createElement('a');
-  a.download = 'GenZ-Utsob-' + last.reg_no + '.png'; a.href = c.toDataURL('image/png'); a.click();
-  $('dl').disabled = false;
+  a.download = 'GenZ-Utsob-' + last[i].reg_no + '.png'; a.href = c.toDataURL('image/png'); a.click();
+}
+$('cards').addEventListener('click', async e => {
+  const b = e.target.closest('.dl1'); if (!b) return;
+  b.disabled = true; await snap(+b.dataset.i); b.disabled = false;
+});
+$('dlall').onclick = async () => {
+  $('dlall').disabled = true;
+  for (let i = 0; i < last.length; i++) { await snap(i); await new Promise(r => setTimeout(r, 500)); }
+  $('dlall').disabled = false;
 };
+
 const DEADLINE = new Date('2026-12-14T23:59:59+06:00');
 const p2 = n => bn(String(n).padStart(2, '0'));
 function tick() {
@@ -295,15 +341,17 @@ function tick() {
 }
 const tm = setInterval(tick, 1000); tick();
 
-function openForm(target, focusId) {
-  $('formView').classList.remove('hide');
+function openForm(view, target, focusId) {
+  view.classList.remove('hide');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   setTimeout(() => $(focusId).focus({ preventScroll: true }), reduce ? 0 : 500);
 }
-$('cta').onclick = () => openForm($('formView'), 'full_name');
-$('lk').onclick = e => { e.preventDefault(); openForm($('key'), 'key'); };
-$('back').onclick = () => { $('f').reset(); photoBlob = null; $('whatsapp').disabled = false; $('cardView').classList.add('hide'); $('hero').classList.remove('hide'); $('formView').classList.remove('hide'); scrollTo(0, 0); };
+$('cta').onclick = () => openForm($('guide'), $('guide'), 'gok');
+$('gok').onchange = () => $('gnext').disabled = !$('gok').checked;
+$('gnext').onclick = () => { $('guide').classList.add('hide'); openForm($('formView'), $('formView'), 'full_name'); };
+$('lk').onclick = e => { e.preventDefault(); openForm($('findView'), $('key'), 'key'); };
+$('back').onclick = () => { $('f').reset(); $('members').innerHTML = ''; addMember(); ['cardView', 'findView'].forEach(id => $(id).classList.add('hide')); $('hero').classList.remove('hide'); $('formView').classList.remove('hide'); scrollTo(0, 0); };
 </script>
 </body>
 </html>
