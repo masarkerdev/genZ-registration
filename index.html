@@ -104,6 +104,8 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
 .mem .chips label{display:inline-flex;font-weight:400;margin:6px 12px 0 0}
 .mem .chips input{width:auto;margin:0}
 .dl1{font-size:14px}
+#mus{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;padding:0;margin:0;background:#15120b;border:1px solid var(--g2);box-shadow:0 0 14px #b8860b55;display:flex;align-items:center;justify-content:center;z-index:5}
+#mus.hide{display:none}
 </style>
 </head>
 <body>
@@ -180,6 +182,9 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
     <button class="alt" id="back" type="button">নতুন রেজিস্ট্রেশন</button>
   </div>
 </div>
+
+<audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
+<button id="mus" type="button" class="hide" aria-label="ব্যাকগ্রাউন্ড মিউজিক চালু/বন্ধ"></button>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -344,6 +349,24 @@ $('dlall').onclick = async () => {
   for (let i = 0; i < last.length; i++) { await snap(i); await new Promise(r => setTimeout(r, 500)); }
   $('dlall').disabled = false;
 };
+
+const bgm = $('bgm');
+const ICON = on => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>' + (on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>' : '<path d="m16 9 5 6M21 9l-5 6"/>') + '</svg>';
+let musicOn = true;
+try { musicOn = localStorage.getItem('gz_music') !== 'off'; } catch (e) {}
+function paintMus() { $('mus').innerHTML = ICON(musicOn); $('mus').setAttribute('aria-pressed', String(musicOn)); }
+function playMus() { if (musicOn) bgm.play().catch(() => {}); }
+bgm.volume = .35; paintMus();
+bgm.addEventListener('loadedmetadata', () => $('mus').classList.remove('hide'));
+bgm.addEventListener('error', () => $('mus').classList.add('hide'));
+$('mus').onclick = () => {
+  musicOn = !musicOn;
+  try { localStorage.setItem('gz_music', musicOn ? 'on' : 'off'); } catch (e) {}
+  paintMus(); musicOn ? bgm.play().catch(() => {}) : bgm.pause();
+};
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, e => { if (!e.target.closest || !e.target.closest('#mus')) playMus(); }, { once: true }));
+document.addEventListener('visibilitychange', () => document.hidden ? bgm.pause() : playMus());
+playMus();
 
 const DEADLINE = new Date('2026-12-14T23:59:59+06:00');
 const p2 = n => bn(String(n).padStart(2, '0'));
