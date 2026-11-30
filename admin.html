@@ -56,6 +56,7 @@ th{color:var(--g)}
         <button class="alt" id="sc">QR স্ক্যান</button>
       </div>
       <div id="reader"></div>
+      <input type="file" id="pf" accept="image/*" class="hide">
       <div class="msg" id="am"></div>
     </div>
     <div class="box">
@@ -65,7 +66,7 @@ th{color:var(--g)}
       </div>
       <div class="tw" style="margin-top:10px">
         <table>
-          <thead><tr><th>আইডি</th><th>নাম</th><th>সম্পর্ক</th><th>পরিবার</th><th>মোবাইল</th><th>উপস্থিতি</th><th></th></tr></thead>
+          <thead><tr><th>আইডি</th><th>নাম</th><th>সম্পর্ক</th><th>প্রতিনিধি</th><th>মোবাইল</th><th>উপস্থিতি</th><th></th></tr></thead>
           <tbody id="tb"></tbody>
         </table>
       </div>
@@ -111,15 +112,17 @@ function draw() {
   $('s2').textContent = bn(rows.filter(r => r.attended).length);
   $('s3').textContent = bn(new Set(rows.map(r => r.mobile)).size);
   $('s4').textContent = bn(rows.reduce((a, r) => a + (r.infants || 0), 0));
-  $('tb').innerHTML = list.map(r => `<tr><td>${esc(r.reg_no)}</td><td>${esc(r.full_name)}</td><td>${esc(r.relation)}</td><td>${esc(r.family_head)}</td><td>${esc(r.mobile)}</td><td>${r.attended ? '<span class="ok">উপস্থিত</span>' : `<button class="alt" data-r="${esc(r.reg_no)}">মার্ক করুন</button>`}</td><td><button class="del" data-d="${esc(r.reg_no)}">মুছুন</button></td></tr>`).join('')
+  $('tb').innerHTML = list.map(r => `<tr><td>${esc(r.reg_no)}</td><td>${esc(r.full_name)}</td><td>${esc(r.relation)}</td><td>${esc(r.family_head)}</td><td>${esc(r.mobile)}</td><td>${r.attended ? '<span class="ok">উপস্থিত</span>' : `<button class="alt" data-r="${esc(r.reg_no)}">মার্ক করুন</button>`}</td><td><button class="alt" data-p="${esc(r.id)}">ছবি বদলান</button> <button class="del" data-d="${esc(r.reg_no)}">মুছুন</button></td></tr>`).join('')
     || '<tr><td colspan="7">কোনো ফলাফল নেই।</td></tr>';
 }
 $('q').oninput = draw;
+let pendId = null;
 const photoPath = u => { const i = (u || '').indexOf('/photos/'); return i < 0 ? null : decodeURIComponent(u.slice(i + 8).split('?')[0]); };
 function say(ok, t) { $('am').style.color = ok ? '#7be08a' : '#ff8a8a'; $('am').textContent = t; }
 $('tb').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.r) return mark(b.dataset.r);
+  if (b.dataset.p) { pendId = b.dataset.p; return $('pf').click(); }
   if (!b.dataset.d) return;
   const r = rows.find(x => x.reg_no === b.dataset.d); if (!r) return;
   if (!confirm(r.full_name + ' (' + r.reg_no + ') কে মুছে ফেলবেন? এটা ফেরানো যাবে না।')) return;
@@ -137,6 +140,37 @@ $('wipe').onclick = async () => {
   if (error) return say(false, 'মোছা যায়নি: ' + error.message);
   for (let i = 0; i < paths.length; i += 100) await SB.storage.from('photos').remove(paths.slice(i, i + 100));
   await load(); say(true, 'সব রেজিস্ট্রেশন মুছে ফেলা হয়েছে। আইডি আবার GZ-1001 থেকে শুরু হবে।');
+};
+
+function cropTop(f) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = 400;
+      c.getContext('2d').drawImage(img, (img.width - k) / 2, 0, k, k, 0, 0, 400, 400);
+      c.toBlob(b => b ? res(b) : rej(new Error('ছবি পড়া যায়নি')), 'image/jpeg', .85);
+    };
+    img.onerror = () => rej(new Error('ছবি খোলা যায়নি'));
+    img.src = URL.createObjectURL(f);
+  });
+}
+$('pf').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  const r = rows.find(x => x.id === pendId); if (!f || !r) return;
+  say(true, 'ছবি আপলোড হচ্ছে...');
+  try {
+    const blob = await cropTop(f);
+    const path = Date.now() + '-' + r.mobile + '-' + r.reg_no + '.jpg';
+    const up = await SB.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' });
+    if (up.error) throw up.error;
+    const url = SB.storage.from('photos').getPublicUrl(path).data.publicUrl;
+    const { error } = await SB.from('registrations').update({ photo_url: url }).eq('id', r.id);
+    if (error) throw error;
+    const old = photoPath(r.photo_url);
+    if (old) await SB.storage.from('photos').remove([old]);
+    await load(); say(true, r.full_name + ' (' + r.reg_no + ')-এর ছবি বদলানো হয়েছে।');
+  } catch (x) { say(false, 'ছবি বদলানো যায়নি: ' + x.message); }
 };
 
 async function mark(no) {
@@ -160,7 +194,7 @@ $('sc').onclick = async () => {
 };
 
 $('csv').onclick = () => {
-  const h = ['আইডি', 'নাম', 'বাবার নাম', 'বাড়ির প্রধান', 'সম্পর্ক', 'মোবাইল', 'বয়স', 'লিঙ্গ', 'বৈবাহিক অবস্থা', 'প্রতিষ্ঠান/পেশা', 'ধরন', 'আগ্রহ', 'টি-শার্ট', 'মন্তব্য', 'উপস্থিত', 'সময়', 'শিশু (২-এর কম)'];
+  const h = ['আইডি', 'নাম', 'বাবার নাম', 'প্রতিনিধি', 'সম্পর্ক', 'মোবাইল', 'বয়স', 'লিঙ্গ', 'বৈবাহিক অবস্থা', 'প্রতিষ্ঠান/পেশা', 'ধরন', 'আগ্রহ', 'টি-শার্ট', 'মন্তব্য', 'উপস্থিত', 'সময়', 'শিশু (২-এর কম)'];
   const k = ['reg_no', 'full_name', 'father_name', 'family_head', 'relation', 'mobile', 'age', 'gender', 'marital_status', 'institution', 'role', 'interests', 'tshirt', 'comment', 'attended', 'created_at', 'infants'];
   const cell = v => '"' + (Array.isArray(v) ? v.join(', ') : v === true ? 'হ্যাঁ' : v === false ? 'না' : v ?? '').toString().replace(/"/g, '""') + '"';
   const csv = '\uFEFF' + [h.map(cell).join(','), ...rows.map(r => k.map(x => cell(r[x])).join(','))].join('\n');
