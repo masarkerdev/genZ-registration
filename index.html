@@ -208,10 +208,10 @@ function memHTML(i) {
   <div class="row"><label>বয়স *<input class="m-age" type="number" min="2" max="110"></label>
   <label>লিঙ্গ *<select class="m-gender"><option value="">বাছাই করুন</option>${opt(['ছেলে', 'মেয়ে', 'অন্যান্য'])}</select></label></div>
   <label>বৈবাহিক অবস্থা *<select class="m-marital"><option value="">বাছাই করুন</option>${opt(MAR)}</select></label>
-  <label>প্রতিনিধির সাথে সম্পর্ক *<select class="m-rel">${rel}</select></label>
+  <label>কার জন্য রেজিস্ট্রেশন করছেন? *<select class="m-rel">${rel}</select></label>
   <label>শিক্ষাপ্রতিষ্ঠান / পেশা *<input class="m-inst"></label>
   <div class="row"><label>অংশগ্রহণের ধরন<select class="m-role">${opt(['অংশগ্রহণকারী', 'দর্শক', 'স্বেচ্ছাসেবক'])}</select></label>
-  <label>টি-শার্ট সাইজ<select class="m-tshirt"><option value="">লাগবে না</option>${opt(['S', 'M', 'L', 'XL', 'XXL'])}</select></label></div>
+  <label>টি-শার্ট/শাল সাইজ<select class="m-tshirt"><option value="">লাগবে না</option>${opt(['S', 'M', 'L', 'XL', 'XXL'])}</select></label></div>
   <div class="chips"><div class="lb">আগ্রহের বিষয়</div>${INT.map(x => `<label><input type="checkbox" value="${x}"> ${x}</label>`).join('')}</div>
   <label>ছবি (আইডি কার্ডে বসবে)<input class="m-photo" type="file" accept="image/*"></label></div>`;
 }
