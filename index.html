@@ -104,6 +104,9 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
 .mem .chips label{display:inline-flex;font-weight:400;margin:6px 12px 0 0}
 .mem .chips input{width:auto;margin:0}
 .dl1{font-size:14px}
+.crop{margin-top:8px;text-align:center}
+.crop .cv{width:220px;height:220px;max-width:100%;border:2px solid var(--g);border-radius:12px;touch-action:none;cursor:grab;background:#1d1708}
+.crop .ch{font-size:12px;opacity:.85;margin-top:4px}
 #mus{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;padding:0;margin:0;background:#15120b;border:1px solid var(--g2);box-shadow:0 0 14px #b8860b55;display:flex;align-items:center;justify-content:center;z-index:5}
 #mus.hide{display:none}
 </style>
@@ -218,7 +221,10 @@ function memHTML(i) {
   <div class="row"><label>অংশগ্রহণের ধরন<select class="m-role">${opt(['অংশগ্রহণকারী', 'দর্শক', 'স্বেচ্ছাসেবক'])}</select></label>
   <label>টি-শার্ট/শাল সাইজ<select class="m-tshirt"><option value="">লাগবে না</option>${opt(['S', 'M', 'L', 'XL', 'XXL'])}</select></label></div>
   <div class="chips"><div class="lb">আগ্রহের বিষয়</div>${INT.map(x => `<label><input type="checkbox" value="${x}"> ${x}</label>`).join('')}</div>
-  <label>ছবি (আইডি কার্ডে বসবে)<input class="m-photo" type="file" accept="image/*"></label></div>`;
+  <label>ছবি (আইডি কার্ডে বসবে)<input class="m-photo" type="file" accept="image/*"></label>
+  <div class="crop hide"><canvas class="cv" width="220" height="220"></canvas>
+  <label>ছবি বড়/ছোট করুন<input class="cz" type="range" min="1" max="3" step="0.01" value="1"></label>
+  <div class="ch">ছবিটা আঙুল বা মাউস দিয়ে টেনে মুখ ফ্রেমের মাঝখানে আনুন</div></div></div>`;
 }
 function renum() {
   const ms = [...document.querySelectorAll('.mem')];
@@ -241,19 +247,54 @@ $('addm').onclick = () => { addMember(); const ms = document.querySelectorAll('.
 $('members').addEventListener('click', e => {
   if (e.target.classList.contains('rm')) { e.target.closest('.mem').remove(); renum(); }
 });
+const CS = 220;
+let drag = null;
+function crop(m, size) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const k = size / CS, s = m._bs * m._z * k, x = c.getContext('2d');
+  x.fillStyle = '#1d1708'; x.fillRect(0, 0, size, size);
+  x.drawImage(m._img, m._ox * k, m._oy * k, m._img.width * s, m._img.height * s);
+  return c;
+}
+function drawCrop(m) {
+  const s = m._bs * m._z;
+  m._ox = Math.min(0, Math.max(CS - m._img.width * s, m._ox));
+  m._oy = Math.min(0, Math.max(CS - m._img.height * s, m._oy));
+  m.querySelector('.cv').getContext('2d').drawImage(crop(m, CS), 0, 0);
+}
 $('members').addEventListener('change', e => {
   if (!e.target.classList.contains('m-photo')) return;
-  const m = e.target.closest('.mem'); m._blob = null;
+  const m = e.target.closest('.mem'), box = m.querySelector('.crop');
+  m._img = null; box.classList.add('hide');
   const f = e.target.files[0]; if (!f) return;
   const img = new Image();
   img.onload = () => {
-    const k = Math.min(img.width, img.height), c = document.createElement('canvas');
-    c.width = c.height = 400;
-    c.getContext('2d').drawImage(img, (img.width - k) / 2, 0, k, k, 0, 0, 400, 400);
-    c.toBlob(b => m._blob = b, 'image/jpeg', .85);
+    m._img = img; m._bs = Math.max(CS / img.width, CS / img.height); m._z = 1;
+    m._ox = (CS - img.width * m._bs) / 2; m._oy = 0;
+    m.querySelector('.cz').value = 1; box.classList.remove('hide'); drawCrop(m);
   };
   img.src = URL.createObjectURL(f);
 });
+$('members').addEventListener('input', e => {
+  if (!e.target.classList.contains('cz')) return;
+  const m = e.target.closest('.mem'), s = m._bs * m._z;
+  const cx = (CS / 2 - m._ox) / s, cy = (CS / 2 - m._oy) / s;
+  m._z = +e.target.value; const n = m._bs * m._z;
+  m._ox = CS / 2 - cx * n; m._oy = CS / 2 - cy * n; drawCrop(m);
+});
+$('members').addEventListener('pointerdown', e => {
+  const cv = e.target.closest('.cv'); if (!cv) return;
+  const m = cv.closest('.mem'); if (!m._img) return;
+  drag = { m, cv, x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId);
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const k = CS / drag.cv.getBoundingClientRect().width;
+  drag.m._ox += (e.clientX - drag.x) * k; drag.m._oy += (e.clientY - drag.y) * k;
+  drag.x = e.clientX; drag.y = e.clientY; drawCrop(drag.m);
+});
+addEventListener('pointerup', () => drag = null);
+addEventListener('pointercancel', () => drag = null);
 $('members').addEventListener('change', e => {
   if (!e.target.classList.contains('m-rel') || !['ছেলে', 'মেয়ে'].includes(e.target.value)) return;
   const f = e.target.closest('.mem').querySelector('.m-father');
@@ -277,9 +318,10 @@ $('f').onsubmit = async e => {
   $('go').disabled = true; $('go').textContent = 'অপেক্ষা করুন...';
   try {
     for (const [k, m] of ms.entries()) {
-      if (!m._blob) continue;
+      if (!m._img) continue;
+      const blob = await new Promise(r => crop(m, 400).toBlob(r, 'image/jpeg', .85));
       const path = Date.now() + '-' + mobile + '-' + k + '.jpg';
-      const up = await SB.storage.from('photos').upload(path, m._blob, { contentType: 'image/jpeg' });
+      const up = await SB.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' });
       if (up.error) throw up.error;
       members[k].photo_url = SB.storage.from('photos').getPublicUrl(path).data.publicUrl;
     }
