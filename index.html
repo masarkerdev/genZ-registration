@@ -8,7 +8,7 @@
 <style>
 :root{--g:#f5c542;--g2:#b8860b;--c:#15120b;--t:#f3ead2}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0,#2b2208,#000 70%);color:var(--t);font-family:'Hind Siliguri',sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(circle at 50% 0,#2b2208,#000 70%);color:var(--t);font-family:'Hind Siliguri',sans-serif;min-height:100vh;line-height:1.35}
 .w{max-width:620px;margin:auto;padding:16px}
 .top{text-align:center;font-size:15px;opacity:.85}
 h1{color:var(--g);text-align:center;font-size:38px;margin:4px 0;text-shadow:0 0 18px #b8860b88}
@@ -54,19 +54,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 .motto{display:inline-block;margin:6px 0 12px;padding:2px 14px;border:1px solid var(--g2);border-radius:999px;font-size:12px;color:var(--g)}
 .top{display:flex;align-items:center;justify-content:center;gap:10px;opacity:1;font-size:15px}
 .top i{flex:1;max-width:70px;height:1px;background:var(--g2)}
-.hero h1{font-size:54px;line-height:1.25;margin:4px 0 2px;color:transparent;text-shadow:none;background:linear-gradient(#ffe9a0,#f5c542 55%,#b8860b);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #b8860b99)}
+.hero h1{font-size:54px;line-height:1.1;margin:4px 0 2px;color:transparent;text-shadow:none;background:linear-gradient(#ffe9a0,#f5c542 55%,#b8860b);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #b8860b99)}
 .rib{display:inline-block;margin:8px 0;padding:6px 40px;color:#1a1204;font-weight:700;font-size:22px;background:linear-gradient(#ffe38a,#d9a520);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
 .date{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;margin:4px 0 12px}
 .quote{display:inline-block;border:1px solid var(--g);border-radius:999px;padding:8px 18px;margin:12px 0 4px;font-size:15px;opacity:1}
 #cta{box-shadow:0 0 26px #f5c54255}
 #cta:hover{filter:brightness(1.08)}
-.place{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;margin:0 0 12px;line-height:1.4}
+.place{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;margin:0 0 10px;line-height:1.3}
 .dl{font-size:14px}
 .dl b{display:block;width:max-content;max-width:100%;margin:6px auto 2px;padding:5px 16px;border-radius:8px;background:#8a1212;color:#fff;border:1px solid #ff6b6b;font-size:22px;animation:bk 1.2s steps(1) infinite}
 @keyframes bk{50%{background:#f5c542;color:#2a0505;border-color:#f5c542}}
-@media (prefers-reduced-motion:reduce){.dl b{animation:none}}
+@media (prefers-reduced-motion:reduce){.dl b,.cnt b{animation:none}}
 #guide h2{color:var(--g);margin:0 0 8px;font-size:22px}
-.gl{padding-left:22px;line-height:1.85;margin:0 0 10px}
+.gl{padding-left:22px;line-height:1.55;margin:0 0 10px}
 @media (max-width:420px){.hero h1{font-size:44px}.quote{border-radius:16px}}
 hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
 .cw{overflow:hidden;margin:0 auto 8px}
@@ -105,7 +105,7 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
 .mem .chips input{width:auto;margin:0}
 .dl1{font-size:14px}
 .cnt{margin:10px 0 0;font-size:16px}
-.cnt b{color:var(--g);font-size:28px;margin:0 4px}
+.cnt b{display:inline-block;margin:0 6px;padding:1px 14px;border-radius:8px;background:#8a1212;color:#fff;border:1px solid #ff6b6b;font-size:26px;line-height:1.3;animation:bk 1.2s steps(1) infinite}
 .cnt.hide{display:none}
 .crop{margin-top:8px;text-align:center}
 .crop .cv{width:220px;height:220px;max-width:100%;border:2px solid var(--g);border-radius:12px;touch-action:none;cursor:grab;background:#1d1708}
