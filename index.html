@@ -107,6 +107,9 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
 .cnt{margin:10px 0 0;font-size:16px}
 .cnt b{display:inline-block;margin:0 6px;padding:1px 14px;border-radius:8px;background:#8a1212;color:#fff;border:1px solid #ff6b6b;font-size:26px;line-height:1.3;animation:bk 1.2s steps(1) infinite}
 .cnt.hide{display:none}
+.lat{margin:6px 0 0;font-size:14px}
+.lat b{color:var(--g)}
+.lat small{opacity:.75}
 .crop{margin-top:8px;text-align:center}
 .crop .cv{width:220px;height:220px;max-width:100%;border:2px solid var(--g);border-radius:12px;touch-action:none;cursor:grab;background:#1d1708}
 .crop .ch{font-size:12px;opacity:.85;margin-top:4px}
@@ -127,6 +130,7 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
     <div class="live" id="live"><span class="dot"></span><span id="livet">রেজিস্ট্রেশন চলছে</span></div>
     <p class="quote">সকলের স্বতঃস্ফূর্ত অংশগ্রহণ আমাদের একান্ত কাম্য।</p>
     <div class="cnt hide" id="cnt">এ পর্যন্ত<b id="rc">০</b>জন রেজিস্ট্রেশন করেছেন</div>
+    <div class="lat hide" id="lat">সর্বশেষ রেজিস্ট্রেশন: <b id="ln"></b> <small id="lt"></small></div>
     <div id="cd">
       <div class="dl">রেজিস্ট্রেশনের শেষ তারিখ<b>১৪ ডিসেম্বর ২০২৬</b></div>
       <div class="tm" id="cdt" role="timer" aria-live="off">
@@ -418,6 +422,12 @@ async function loadCount() {
   const { data, error } = await SB.rpc('public_stats');
   if (error || !data || !data.people) return;
   $('rc').textContent = bn(data.people); $('cnt').classList.remove('hide');
+  if (data.latest) {
+    $('ln').textContent = data.latest;
+    const m = Math.max(0, Math.floor((Date.now() - new Date(data.latest_at)) / 60000));
+    $('lt').textContent = '(' + (m < 1 ? 'এইমাত্র' : m < 60 ? bn(m) + ' মিনিট আগে' : m < 1440 ? bn(Math.floor(m / 60)) + ' ঘণ্টা আগে' : bn(Math.floor(m / 1440)) + ' দিন আগে') + ')';
+    $('lat').classList.remove('hide');
+  }
 }
 loadCount(); setInterval(loadCount, 60000);
 
