@@ -26,6 +26,8 @@ th{color:var(--g)}
 .hide{display:none}
 .del{background:none;color:#ff8a8a;border:1px solid #7a3a3a;padding:6px 12px}.msg{margin-top:8px;min-height:1.2em;font-weight:600}
 #reader{max-width:360px;margin-top:10px}
+.msg.good{color:#7be08a}.msg.bad{color:#ff8a8a}
+.msg.warn{background:#8a1212;color:#fff;border:1px solid #ff6b6b;border-radius:8px;padding:10px 12px;font-size:17px}
 </style>
 </head>
 <body>
@@ -118,7 +120,7 @@ function draw() {
 $('q').oninput = draw;
 let pendId = null;
 const photoPath = u => { const i = (u || '').indexOf('/photos/'); return i < 0 ? null : decodeURIComponent(u.slice(i + 8).split('?')[0]); };
-function say(ok, t) { $('am').style.color = ok ? '#7be08a' : '#ff8a8a'; $('am').textContent = t; }
+function say(ok, t) { $('am').className = 'msg ' + (ok ? 'good' : 'bad'); $('am').textContent = t; }
 $('tb').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.r) return mark(b.dataset.r);
@@ -175,11 +177,21 @@ $('pf').onchange = async e => {
 
 async function mark(no) {
   no = no.trim().toUpperCase();
-  const { data, error } = await SB.from('registrations').update({ attended: true, attended_at: new Date().toISOString() }).eq('reg_no', no).select();
   const m = $('am');
-  if (error) { m.style.color = '#ff8a8a'; m.textContent = 'সমস্যা: ' + error.message; }
-  else if (!data.length) { m.style.color = '#ff8a8a'; m.textContent = no + ' পাওয়া যায়নি।'; }
-  else { m.style.color = '#7be08a'; m.textContent = '✔ ' + data[0].full_name + ' (' + no + ') উপস্থিত মার্ক হয়েছে।'; await load(); }
+  const show = (cls, t) => { m.className = 'msg ' + cls; m.textContent = t; };
+  const { data: cur, error: e1 } = await SB.from('registrations').select('full_name,attended,attended_at').eq('reg_no', no).maybeSingle();
+  if (e1) return show('bad', 'সমস্যা: ' + e1.message);
+  if (!cur) return show('bad', no + ' পাওয়া যায়নি।');
+  if (cur.attended) {
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    const t = cur.attended_at ? new Date(cur.attended_at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+    return show('warn', '⚠ ইতিমধ্যে উপস্থিত: ' + cur.full_name + ' (' + no + ')' + (t ? ' · আগে মার্ক হয়েছে ' + t : ''));
+  }
+  const { data, error } = await SB.from('registrations').update({ attended: true, attended_at: new Date().toISOString() }).eq('reg_no', no).eq('attended', false).select();
+  if (error) return show('bad', 'সমস্যা: ' + error.message);
+  if (!data.length) return show('warn', '⚠ ইতিমধ্যে উপস্থিত: ' + cur.full_name + ' (' + no + ')');
+  show('good', '✔ ' + data[0].full_name + ' (' + no + ') উপস্থিত মার্ক হয়েছে।');
+  await load();
 }
 $('mk').onclick = () => $('rn').value && mark($('rn').value);
 
