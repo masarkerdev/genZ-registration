@@ -132,7 +132,7 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
     <div class="cnt hide" id="cnt">এ পর্যন্ত<b id="rc">০</b>জন রেজিস্ট্রেশন করেছেন</div>
     <div class="lat hide" id="lat">সর্বশেষ রেজিস্ট্রেশন: <b id="ln"></b> <small id="lt"></small></div>
     <div id="cd">
-      <div class="dl">রেজিস্ট্রেশনের শেষ তারিখ<b>১৪ ডিসেম্বর ২০২৬</b></div>
+      <div class="dl">রেজিস্ট্রেশনের শেষ তারিখ<b>৩১ ডিসেম্বর ২০২৬</b></div>
       <div class="tm" id="cdt" role="timer" aria-live="off">
         <div><b id="cd_d">০০</b>দিন</div>
         <div><b id="cd_h">০০</b>ঘণ্টা</div>
@@ -155,7 +155,7 @@ hr{border:0;border-top:1px solid #3a2f10;margin:18px 0}
       <li>সম্ভব হলে প্রত্যেকের স্পষ্ট একটি ছবি দিন, ছবি আইডি কার্ডে বসবে।</li>
       <li>রেজিস্ট্রেশন শেষে সবার ডিজিটাল আইডি কার্ড আসবে। কার্ডগুলো ডাউনলোড করে রাখুন। হারিয়ে ফেললে মোবাইল নম্বর বা আইডি দিয়ে আবার বের করা যাবে।</li>
       <li>অনুষ্ঠানের দিন প্রত্যেকের কার্ডের QR কোড (মোবাইলে বা প্রিন্ট করে) দেখিয়ে প্রবেশ করতে হবে।</li>
-      <li>রেজিস্ট্রেশনের শেষ তারিখ ১৪ ডিসেম্বর ২০২৬। এরপর রেজিস্ট্রেশন করা যাবে না।</li>
+      <li>রেজিস্ট্রেশনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬। এরপর রেজিস্ট্রেশন করা যাবে না।</li>
     </ol>
     <label class="chk"><input type="checkbox" id="gok"> আমি নির্দেশিকা পড়েছি ও সম্মত আছি</label>
     <button id="gnext" type="button" disabled>ফর্মে যান</button>
@@ -431,7 +431,7 @@ async function loadCount() {
 }
 loadCount(); setInterval(loadCount, 60000);
 
-const DEADLINE = new Date('2026-12-14T23:59:59+06:00');
+const DEADLINE = new Date('2026-12-31T23:59:59+06:00');
 const p2 = n => bn(String(n).padStart(2, '0'));
 function tick() {
   const ms = DEADLINE - Date.now();
